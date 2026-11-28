@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2a211d">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>
+    (function () {
+      var path = location.pathname.replace(/^\/+|\/+$/g, "");
+      var route = (path || location.search || location.hash || "").replace(/^[?#]+/, "");
+      if (route && /^(sote|godderob|art|amenshop|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
+        document.documentElement.classList.add("route-booting");
+      }
+    })();
+  </script>
   <meta name="description" content="Христианские бренды одежды в одной витрине. Выберите вещь и отправьте заявку на заказ онлайн.">
   <link rel="canonical" href="https://goel-store.github.io/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -18,6 +27,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title data-i18n="pageTitle">GO'EL — христианские бренды одежды</title>
   <style>
+    html.route-booting .view { visibility: hidden; }
     :root {
       --bg: #f6f3ee;
       --paper: #fffcf8;
@@ -1485,7 +1495,7 @@
       .scroll-reveal { opacity: 1; translate: none; }
       #home .brand:hover, #home .hero-cta:hover { transform: none; }
     }
-    </style>  </style>  </style>
+    </style>
 </head>
 <body>
   <div class="wrap">
@@ -3817,6 +3827,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       resetScrollBlocks(stage);
       if (animate) move(update);
       else update();
+      document.documentElement.classList.remove("route-booting");
       window.requestAnimationFrame(() => observeScrollBlocks(stage));
     }
 
@@ -5482,6 +5493,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     renderCartContents();
     try { history.scrollRestoration = "manual"; } catch (error) {}
     if (hydrateViewStateFromSession()) syncFiltersFromRoute = false;
+    apply(false);
     Promise.all([loadAvailabilityFeed(), loadFxRates()]).finally(() => {
       apply(false);
       syncFiltersFromRoute = true;
