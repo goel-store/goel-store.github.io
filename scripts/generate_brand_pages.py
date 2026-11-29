@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Generate static share pages with brand/product-specific Open Graph data.
+"""Generate static share pages with page-specific Open Graph data.
 
 The storefront is a single index.html. Link previews, however, need real HTML
 with per-page meta tags. This script copies index.html into:
   <brand>/index.html
   <brand>/<product>/index.html
+  <catalog>/index.html and catalog/<category>/index.html
+  <country>/index.html
+  <cart>/index.html
 Each copy gets <base href="/"> so relative assets keep loading from the root.
 """
 
@@ -38,6 +41,67 @@ BRANDS = {
         "title": "AMENSHOP — христианская одежда",
         "description": "AMENSHOP — российский бренд христианской одежды: свитшоты и футболки с христианскими принтами. Заказать на платформе GO’EL.",
         "image": "img/amenshop/proverbs-sweatshirt-beige-01.jpg",
+    },
+}
+
+CATEGORY_PAGES = {
+    "tshirts": {
+        "title": "Футболки — христианская одежда",
+        "description": "Футболки христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/godderob/godderob-healed.jpg",
+    },
+    "sweatshirts": {
+        "title": "Свитшоты — христианская одежда",
+        "description": "Свитшоты христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/godderob/oduvanchik-pink-chat-01.jpg",
+    },
+    "hoodies": {
+        "title": "Худи — христианская одежда",
+        "description": "Худи христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/sote/stay-calm-01.jpg",
+    },
+    "longSleeves": {
+        "title": "Лонгсливы — христианская одежда",
+        "description": "Лонгсливы христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/godderob/by-jesus-manager-new.png",
+    },
+    "halfZips": {
+        "title": "Полузипы — христианская одежда",
+        "description": "Полузипы христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/godderob/godderob-oduv-yellow.jpg",
+    },
+    "caps": {
+        "title": "Кепки — христианская одежда",
+        "description": "Кепки христианских брендов. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/godderob/godderob-cap-01.jpg",
+    },
+    "beanies": {
+        "title": "Шапки — христианская одежда",
+        "description": "Шапки христианских брендов. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/godderob/godderob-beanie-jlc-01.jpg",
+    },
+}
+
+SIMPLE_PAGES = {
+    "catalog": {
+        "title": "Каталог христианской одежды",
+        "description": "Все товары христианских брендов Godderob, Sote_m, Jesus Saves и AMENSHOP в одном каталоге. Заказать на платформе GO’EL.",
+        "image": "img/goel-share-card.png",
+    },
+    "belarus": {
+        "title": "Беларусь — христианская одежда",
+        "description": "Христианская одежда белорусских брендов Godderob и Sote_m. Заказать на платформе GO’EL.",
+        "image": "img/sote/jesus-01.jpg",
+    },
+    "russia": {
+        "title": "Россия — христианская одежда",
+        "description": "Христианская одежда российских брендов Jesus Saves и AMENSHOP. Заказать на платформе GO’EL.",
+        "image": "img/art/women-strength-black-white-03.jpg",
+    },
+    "cart": {
+        "title": "Корзина",
+        "description": "Ваша корзина на платформе GO’EL.",
+        "image": "img/goel-share-card.png",
     },
 }
 
@@ -110,6 +174,12 @@ def build_page(html: str, page: dict) -> str:
     return html.replace("<head>", "<head>\n  " + meta, 1)
 
 
+def write_page(route: str, page: dict, html: str) -> None:
+    target_dir = ROOT.joinpath(*route.split("/"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    (target_dir / "index.html").write_text(build_page(html, page), encoding="utf-8")
+
+
 def main() -> None:
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     for slug, brand in BRANDS.items():
@@ -139,6 +209,28 @@ def main() -> None:
             product_dir.mkdir(exist_ok=True)
             (product_dir / "index.html").write_text(build_page(source, page), encoding="utf-8")
         print(f"{slug}: brand page + {len(products)} product pages")
+
+    for category, info in CATEGORY_PAGES.items():
+        page = {
+            "title": info["title"],
+            "description": info["description"],
+            "image": f"{SITE}/{info['image']}",
+            "url": f"{SITE}/catalog/{category}/",
+            "flag": "catalog",
+        }
+        write_page(f"catalog/{category}", page, source)
+
+    for route, info in SIMPLE_PAGES.items():
+        page = {
+            "title": info["title"],
+            "description": info["description"],
+            "image": f"{SITE}/{info['image']}",
+            "url": f"{SITE}/{route}/",
+            "flag": route,
+        }
+        write_page(route, page, source)
+
+    print(f"catalog, {len(CATEGORY_PAGES)} categories, countries, cart")
 
 
 if __name__ == "__main__":

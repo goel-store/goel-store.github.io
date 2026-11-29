@@ -38,7 +38,7 @@ jobs:
           git show main:scripts/generate_brand_pages.py > scripts/generate_brand_pages.py
           python3 scripts/generate_brand_pages.py
           git add index.html tracking.html privacy.html delivery.html img .nojekyll
-          git add -f godderob sote art amenshop
+          git add -f godderob sote art amenshop catalog belarus russia cart
           if git diff --cached --quiet; then
             echo "No gh-pages changes"
             exit 0
