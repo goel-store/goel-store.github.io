@@ -4927,11 +4927,13 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         return;
       }
       if (first === "cart" && !second) {
+        normalizeLegacyUrl("cart");
         paintCart(animate);
         return;
       }
       if (first === "catalog") {
         const category = brandCategoryKeys.includes(second) ? second : "";
+        normalizeLegacyUrl("catalog", category);
         if (syncFiltersFromRoute) {
           catalogCategoryFilters = category ? [category] : [];
           if (category) catalogColorFilters = [];
@@ -4942,6 +4944,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         return;
       }
       if (countryName[first] && !second) {
+        normalizeLegacyUrl(first);
         paintCountry(countryName[first], animate);
         return;
       }
