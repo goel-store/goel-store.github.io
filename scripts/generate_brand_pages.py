@@ -42,6 +42,12 @@ BRANDS = {
         "description": "AMENSHOP — российский бренд христианской одежды: свитшоты и футболки с христианскими принтами. Заказать на платформе GO’EL.",
         "image": "img/amenshop/proverbs-sweatshirt-beige-01.jpg",
     },
+    "russianorthodox": {
+        "name": "4:13",
+        "title": "4:13 — христианская одежда",
+        "description": "4:13 — российский бренд христианской одежды: футболки, худи, лонгсливы и куртки с христианскими принтами. Заказать на платформе GO’EL.",
+        "image": "img/russianorthodox/tee-lavra-01.jpg",
+    },
 }
 
 CATEGORY_PAGES = {
@@ -65,6 +71,11 @@ CATEGORY_PAGES = {
         "description": "Лонгсливы христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
         "image": "img/godderob/by-jesus-manager-new.png",
     },
+    "jackets": {
+        "title": "Куртки — христианская одежда",
+        "description": "Куртки христианских брендов. Выбрать и заказать на платформе GO’EL.",
+        "image": "img/russianorthodox/jacket-one-thirteen-01.jpg",
+    },
     "halfZips": {
         "title": "Полузипы — христианская одежда",
         "description": "Полузипы христианских брендов с христианскими принтами. Выбрать и заказать на платформе GO’EL.",
@@ -85,7 +96,7 @@ CATEGORY_PAGES = {
 SIMPLE_PAGES = {
     "catalog": {
         "title": "Каталог христианской одежды",
-        "description": "Все товары христианских брендов Godderob, Sote_m, Jesus Saves и AMENSHOP в одном каталоге. Заказать на платформе GO’EL.",
+        "description": "Все товары христианских брендов Godderob, Sote_m, Jesus Saves, AMENSHOP и 4:13 в одном каталоге. Заказать на платформе GO’EL.",
         "image": "img/goel-share-card.png",
     },
     "belarus": {
@@ -95,7 +106,7 @@ SIMPLE_PAGES = {
     },
     "russia": {
         "title": "Россия — христианская одежда",
-        "description": "Христианская одежда российских брендов Jesus Saves и AMENSHOP. Заказать на платформе GO’EL.",
+        "description": "Христианская одежда российских брендов Jesus Saves, AMENSHOP и 4:13. Заказать на платформе GO’EL.",
         "image": "img/art/women-strength-black-white-03.jpg",
     },
     "cart": {

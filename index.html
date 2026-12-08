@@ -1514,6 +1514,7 @@
             <button type="button" data-catalog="tshirts" data-i18n="tshirts">Футболки</button>
             <button type="button" data-catalog="sweatshirts" data-i18n="sweatshirts">Свитшоты</button>
             <button type="button" data-catalog="longSleeves" data-i18n="longSleeves">Лонгсливы</button>
+            <button type="button" data-catalog="jackets" data-i18n="jackets">Куртки</button>
             <button type="button" data-catalog="halfZips" data-i18n="halfZips">Полузипы</button>
             <button type="button" data-catalog="caps" data-i18n="caps">Кепки</button>
             <button type="button" data-catalog="beanies" data-i18n="beanies">Шапки</button>
@@ -1616,6 +1617,11 @@
         <a class="brand" href="/amenshop/" data-brand="amenshop">
           <img class="swatch" src="img/amenshop/avatar.jpg" alt="" width="64" height="64">
           <span><b>AMENSHOP</b></span>
+          <span class="go" data-i18n="view">Смотреть</span>
+        </a>
+        <a class="brand" href="/russianorthodox/" data-brand="russianorthodox">
+          <img class="swatch" src="img/russianorthodox/avatar.jpg" alt="" width="64" height="64">
+          <span><b>4:13</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
       </div>
@@ -1798,7 +1804,7 @@
     const translations = {
       ru: {
         pageTitle: "GO'EL — христианские бренды одежды", countries: "Страны", countriesTitle: "Страны", mobileMenu: "Меню", belarus: "Беларусь", russia: "Россия", catalogMenu: "Каталог",
-        all: "Всё", unisex: "Унисекс", women: "Женское", men: "Мужское", classicFit: "Classic", womenFit: "Women", tshirts: "Футболки", sweatshirts: "Свитшоты", longSleeves: "Лонгсливы", halfZips: "Полузипы", caps: "Кепки", beanies: "Шапки", categoryFilter: "Категория одежды", filters: "Фильтры", clearFilters: "Сбросить", selectedCount: "Выбрано: {{count}}", removeFilter: "Убрать фильтр «{{category}}»", languageLabel: "Язык", currencyLabel: "Валюта", socialNetworks: "Социальные сети",
+        all: "Всё", unisex: "Унисекс", women: "Женское", men: "Мужское", classicFit: "Classic", womenFit: "Women", tshirts: "Футболки", sweatshirts: "Свитшоты", longSleeves: "Лонгсливы", jackets: "Куртки", halfZips: "Полузипы", caps: "Кепки", beanies: "Шапки", categoryFilter: "Категория одежды", filters: "Фильтры", clearFilters: "Сбросить", selectedCount: "Выбрано: {{count}}", removeFilter: "Убрать фильтр «{{category}}»", languageLabel: "Язык", currencyLabel: "Валюта", socialNetworks: "Социальные сети",
         heroKicker: "Независимые бренды · одна витрина", heroLine1: "Носи то,", heroLine2: "во что веришь.", exploreCatalog: "Исследовать каталог", trackOrder: "Отследить заказ", trackOrderCode: "Проверить статус заказа · {{code}}", verseLine1: "Искупитель наш — Господь Саваоф", verseLine2: "имя Ему, Святый Израилев.", verseReference: "Ис. 47:4",
         allBrands: "Все бренды", view: "Смотреть", chooseItemHint: "Выберите вещь и вариант — заявку можно будет оставить прямо на сайте.", cart: "Корзина", cartTitle: "Корзина", cartCount: "Корзина, товаров: {{count}}", cartEmpty: "Корзина пока пуста. Добавьте товары из каталога.", continueShopping: "Продолжить покупки", addToCart: "В корзину", addedToCart: "Добавлено в корзину.", cartCheckout: "Оформить заявку", cartTotal: "Итого: {{total}}", cartTotalOnRequest: "Итого: стоимость уточняется", cartUnavailable: "Этот вариант больше недоступен. Удалите его из корзины, чтобы продолжить.", removeCartItem: "Удалить товар", decreaseQuantity: "Уменьшить количество", increaseQuantity: "Увеличить количество", checkoutTitle: "Контактные данные",
         cartLimit: "В корзине может быть не больше 25 разных товаров.",
@@ -1826,7 +1832,7 @@
       },
       be: {
         pageTitle: "GO'EL — хрысціянскія брэнды адзення", countries: "Краіны", countriesTitle: "Краіны", mobileMenu: "Меню", belarus: "Беларусь", russia: "Расія", catalogMenu: "Каталог",
-        all: "Усё", unisex: "Унісекс", women: "Жаночае", men: "Мужчынскае", classicFit: "Classic", womenFit: "Women", tshirts: "Футболкі", sweatshirts: "Світшоты", longSleeves: "Лонгслівы", halfZips: "Паўзіпы", caps: "Кепкі", beanies: "Шапкі", categoryFilter: "Катэгорыя адзення", filters: "Фільтры", clearFilters: "Скінуць", selectedCount: "Выбрана: {{count}}", removeFilter: "Выдаліць фільтр «{{category}}»", languageLabel: "Мова", currencyLabel: "Валюта", socialNetworks: "Сацыяльныя сеткі",
+        all: "Усё", unisex: "Унісекс", women: "Жаночае", men: "Мужчынскае", classicFit: "Classic", womenFit: "Women", tshirts: "Футболкі", sweatshirts: "Світшоты", longSleeves: "Лонгслівы", jackets: "Курткі", halfZips: "Паўзіпы", caps: "Кепкі", beanies: "Шапкі", categoryFilter: "Катэгорыя адзення", filters: "Фільтры", clearFilters: "Скінуць", selectedCount: "Выбрана: {{count}}", removeFilter: "Выдаліць фільтр «{{category}}»", languageLabel: "Мова", currencyLabel: "Валюта", socialNetworks: "Сацыяльныя сеткі",
         heroKicker: "Незалежныя брэнды · адна вітрына", heroLine1: "Насі тое,", heroLine2: "у што верыш.", exploreCatalog: "Даследаваць каталог", trackOrder: "Адсачыць замову", trackOrderCode: "Праверыць статус замовы · {{code}}", verseLine1: "Збаўца наш — Гасподзь Саваоф", verseLine2: "імя Яму — Святы Ізраілеў.", verseReference: "Іс. 47:4",
         allBrands: "Усе брэнды", view: "Глядзець", chooseItemHint: "Выберыце рэч і варыянт — заяўку можна будзе пакінуць проста на сайце.", cart: "Кошык", cartTitle: "Кошык", cartCount: "Кошык, тавараў: {{count}}", cartEmpty: "Кошык пакуль пусты. Дадайце тавары з каталога.", continueShopping: "Працягнуць пакупкі", addToCart: "У кошык", addedToCart: "Дададзена ў кошык.", cartCheckout: "Аформіць заяўку", cartTotal: "Разам: {{total}}", cartTotalOnRequest: "Разам: кошт удакладняецца", cartUnavailable: "Гэты варыянт больш недаступны. Выдаліце яго з кошыка, каб працягнуць.", removeCartItem: "Выдаліць тавар", decreaseQuantity: "Паменшыць колькасць", increaseQuantity: "Павялічыць колькасць", checkoutTitle: "Кантактныя даныя",
         cartLimit: "У кошыку можа быць не больш за 25 розных тавараў.",
@@ -1854,7 +1860,7 @@
       },
       uk: {
         pageTitle: "GO'EL — християнські бренди одягу", countries: "Країни", countriesTitle: "Країни", mobileMenu: "Меню", belarus: "Білорусь", russia: "Росія", catalogMenu: "Каталог",
-        all: "Усе", unisex: "Унісекс", women: "Жіноче", men: "Чоловіче", classicFit: "Classic", womenFit: "Women", tshirts: "Футболки", sweatshirts: "Світшоти", longSleeves: "Лонгсліви", halfZips: "Півзіпи", caps: "Кепки", beanies: "Шапки", categoryFilter: "Категорія одягу", filters: "Фільтри", clearFilters: "Скинути", selectedCount: "Обрано: {{count}}", removeFilter: "Видалити фільтр «{{category}}»", languageLabel: "Мова", currencyLabel: "Валюта", socialNetworks: "Соціальні мережі",
+        all: "Усе", unisex: "Унісекс", women: "Жіноче", men: "Чоловіче", classicFit: "Classic", womenFit: "Women", tshirts: "Футболки", sweatshirts: "Світшоти", longSleeves: "Лонгсліви", jackets: "Куртки", halfZips: "Півзіпи", caps: "Кепки", beanies: "Шапки", categoryFilter: "Категорія одягу", filters: "Фільтри", clearFilters: "Скинути", selectedCount: "Обрано: {{count}}", removeFilter: "Видалити фільтр «{{category}}»", languageLabel: "Мова", currencyLabel: "Валюта", socialNetworks: "Соціальні мережі",
         heroKicker: "Незалежні бренди · одна вітрина", heroLine1: "Носи те,", heroLine2: "у що віриш.", exploreCatalog: "Дослідити каталог", trackOrder: "Відстежити замовлення", trackOrderCode: "Перевірити статус замовлення · {{code}}", verseLine1: "Викупитель наш — Господь Саваот", verseLine2: "ім’я Йому — Святий Ізраїлів.", verseReference: "Іс. 47:4",
         allBrands: "Усі бренди", view: "Переглянути", chooseItemHint: "Оберіть річ і варіант — заявку можна буде залишити просто на сайті.", cart: "Кошик", cartTitle: "Кошик", cartCount: "Кошик, товарів: {{count}}", cartEmpty: "Кошик поки порожній. Додайте товари з каталогу.", continueShopping: "Продовжити покупки", addToCart: "До кошика", addedToCart: "Додано до кошика.", cartCheckout: "Оформити заявку", cartTotal: "Разом: {{total}}", cartTotalOnRequest: "Разом: вартість уточнюється", cartUnavailable: "Цей варіант більше недоступний. Видаліть його з кошика, щоб продовжити.", removeCartItem: "Видалити товар", decreaseQuantity: "Зменшити кількість", increaseQuantity: "Збільшити кількість", checkoutTitle: "Контактні дані",
         cartLimit: "У кошику може бути не більше 25 різних товарів.",
@@ -1882,7 +1888,7 @@
       },
       en: {
         pageTitle: "GO'EL — Christian clothing brands", countries: "Countries", countriesTitle: "Countries", mobileMenu: "Menu", belarus: "Belarus", russia: "Russia", catalogMenu: "Catalog",
-        all: "All", unisex: "Unisex", women: "Women", men: "Men", classicFit: "Classic", womenFit: "Women", tshirts: "T-shirts", sweatshirts: "Sweatshirts", longSleeves: "Long sleeves", halfZips: "Half-zips", caps: "Caps", beanies: "Beanies", categoryFilter: "Clothing type", filters: "Filters", clearFilters: "Clear", selectedCount: "Selected: {{count}}", removeFilter: "Remove {{category}} filter", languageLabel: "Language", currencyLabel: "Currency", socialNetworks: "Social media",
+        all: "All", unisex: "Unisex", women: "Women", men: "Men", classicFit: "Classic", womenFit: "Women", tshirts: "T-shirts", sweatshirts: "Sweatshirts", longSleeves: "Long sleeves", jackets: "Jackets", halfZips: "Half-zips", caps: "Caps", beanies: "Beanies", categoryFilter: "Clothing type", filters: "Filters", clearFilters: "Clear", selectedCount: "Selected: {{count}}", removeFilter: "Remove {{category}} filter", languageLabel: "Language", currencyLabel: "Currency", socialNetworks: "Social media",
         heroKicker: "Independent brands · one storefront", heroLine1: "Wear what", heroLine2: "you believe in.", exploreCatalog: "Explore the catalog", trackOrder: "Track your order", trackOrderCode: "Check order status · {{code}}", verseLine1: "Our Redeemer is the Lord of hosts", verseLine2: "is His name, the Holy One of Israel.", verseReference: "Isa 47:4",
         allBrands: "All brands", view: "Browse", chooseItemHint: "Choose an item and a variant — you can submit a request right here on the site.", cart: "Cart", cartTitle: "Your cart", cartCount: "Cart, items: {{count}}", cartEmpty: "Your cart is empty. Add items from the catalog.", continueShopping: "Continue shopping", addToCart: "Add to cart", addedToCart: "Added to cart.", cartCheckout: "Submit request", cartTotal: "Total: {{total}}", cartTotalOnRequest: "Total: price to be confirmed", cartUnavailable: "This option is no longer available. Remove it from your cart to continue.", removeCartItem: "Remove item", decreaseQuantity: "Decrease quantity", increaseQuantity: "Increase quantity", checkoutTitle: "Contact details",
         cartLimit: "Your cart can contain up to 25 different items.",
@@ -1914,7 +1920,7 @@
       pageDescription: "Христианские бренды одежды в одной витрине. Выберите вещь и отправьте заявку на заказ онлайн.",
       footerNavigation: "Информация", privacyLink: "Политика обработки данных", deliveryPayment: "Оплата и доставка",
       orderProcessNote: "Это заявка, а не оплата. Мы свяжемся с вами, подтвердим наличие и согласуем дальнейшие условия заказа.",
-      tshirtType: "Футболка", sweatshirtType: "Свитшот", longsleeveType: "Лонгслив", halfzipType: "Полузип", capType: "Кепка", beanieType: "Шапка", hoodieType: "Худи",
+      tshirtType: "Футболка", sweatshirtType: "Свитшот", longsleeveType: "Лонгслив", jacketType: "Куртка", halfzipType: "Полузип", capType: "Кепка", beanieType: "Шапка", hoodieType: "Худи",
 light: "светлый", dark: "тёмный", green: "зелёный", sky: "голубой", gray: "серый", whiteBurgundy: "белый и бордовый", whiteSky: "белый и голубой", whiteSand: "белый и песочный", whiteBrown: "белый и коричневый", whiteRed: "белый и красный", whitePeach: "белый и персиковый", whitePink: "белый и розовый", whiteBlue: "белый и синий", milkBrown: "молочный и коричневый", milkBlue: "молочный и голубой", milkNavy: "молочный и синий", grayWhite: "серый и белый", grayYellow: "серый и жёлтый", grayPink: "серый и розовый", blackWhite: "чёрный и белый", blackYellow: "чёрный и жёлтый", coffee: "кофейный", emerald: "изумрудный",
       cutInfoLabel: "О модели {{cut}}",
       classicFitInfo: "Универсальный вариант для мужчин и женщин. Единый размер — оверсайз.",
@@ -1924,7 +1930,7 @@ light: "светлый", dark: "тёмный", green: "зелёный", sky: "г
       pageDescription: "Хрысціянскія брэнды адзення ў адной вітрыне. Выберыце рэч і адпраўце заяўку на заказ анлайн.",
       footerNavigation: "Інфармацыя", privacyLink: "Палітыка апрацоўкі даных", deliveryPayment: "Аплата і дастаўка",
       orderProcessNote: "Гэта заяўка, а не аплата. Мы звяжамся з вамі, пацвердзім наяўнасць і ўзгоднім далейшыя ўмовы замовы.",
-      tshirtType: "Футболка", sweatshirtType: "Світашот", longsleeveType: "Лонгсліў", halfzipType: "Паўзіп", capType: "Кепка", beanieType: "Шапка", hoodieType: "Худи",
+      tshirtType: "Футболка", sweatshirtType: "Світашот", longsleeveType: "Лонгсліў", jacketType: "Куртка", halfzipType: "Паўзіп", capType: "Кепка", beanieType: "Шапка", hoodieType: "Худи",
       light: "светлы", dark: "цёмны", green: "зялёны", sky: "блакітны", gray: "шэры", whiteBurgundy: "белы і бардовы", whiteSky: "белы і блакітны", whiteSand: "белы і пясочны", whiteBrown: "белы і карычневы", whiteRed: "белы і чырвоны", whitePeach: "белы і персікавы", whitePink: "белы і ружовы", whiteBlue: "белы і сіні", milkBrown: "малочны і карычневы", milkBlue: "малочны і блакітны", milkNavy: "малочны і сіні", grayWhite: "шэры і белы", grayYellow: "шэры і жоўты", grayPink: "шэры і ружовы", blackWhite: "чорны і белы", blackYellow: "чорны і жоўты", coffee: "кававы", emerald: "смарагдавы",
       cutInfoLabel: "Пра мадэль {{cut}}",
       classicFitInfo: "Універсальны варыянт для мужчын і жанчын. Адзіны памер — оверсайз.",
@@ -1934,7 +1940,7 @@ light: "светлый", dark: "тёмный", green: "зелёный", sky: "г
       pageDescription: "Християнські бренди одягу в одній вітрині. Оберіть річ і надішліть заявку на замовлення онлайн.",
       footerNavigation: "Інформація", privacyLink: "Політика обробки даних", deliveryPayment: "Оплата й доставка",
       orderProcessNote: "Це заявка, а не оплата. Ми зв’яжемося з вами, підтвердимо наявність і погодимо подальші умови замовлення.",
-      tshirtType: "Футболка", sweatshirtType: "Світшот", longsleeveType: "Лонгслів", halfzipType: "Напівзип", capType: "Кепка", beanieType: "Шапка", hoodieType: "Худі",
+      tshirtType: "Футболка", sweatshirtType: "Світшот", longsleeveType: "Лонгслів", jacketType: "Куртка", halfzipType: "Напівзип", capType: "Кепка", beanieType: "Шапка", hoodieType: "Худі",
       light: "світлий", dark: "темний", green: "зелений", sky: "блакитний", gray: "сірий", whiteBurgundy: "білий і бордовий", whiteSky: "білий і блакитний", whiteSand: "білий і пісочний", whiteBrown: "білий і коричневий", whiteRed: "білий і червоний", whitePeach: "білий і персиковий", whitePink: "білий і рожевий", whiteBlue: "білий і синій", milkBrown: "молочний і коричневий", milkBlue: "молочний і блакитний", milkNavy: "молочний і синій", grayWhite: "сірий і білий", grayYellow: "сірий і жовтий", grayPink: "сірий і рожевий", blackWhite: "чорний і білий", blackYellow: "чорний і жовтий", coffee: "кавовий", emerald: "смарагдовий",
       cutInfoLabel: "Про модель {{cut}}",
       classicFitInfo: "Універсальний варіант для чоловіків і жінок. Єдиний розмір — оверсайз.",
@@ -1944,7 +1950,7 @@ light: "светлый", dark: "тёмный", green: "зелёный", sky: "г
       pageDescription: "Christian clothing brands in one storefront. Browse the collection and send an order request online.",
       footerNavigation: "Information", privacyLink: "Privacy notice", deliveryPayment: "Payment & delivery",
       orderProcessNote: "This is an order request, not a payment. We’ll contact you to confirm availability and agree on the next steps.",
-      tshirtType: "T-shirt", sweatshirtType: "Sweatshirt", longsleeveType: "Long-sleeve top", halfzipType: "Half-zip", capType: "Cap", beanieType: "Beanie", hoodieType: "Hoodie",
+      tshirtType: "T-shirt", sweatshirtType: "Sweatshirt", longsleeveType: "Long-sleeve top", jacketType: "Jacket", halfzipType: "Half-zip", capType: "Cap", beanieType: "Beanie", hoodieType: "Hoodie",
       light: "light", dark: "dark", green: "green", sky: "sky blue", gray: "gray", whiteBurgundy: "white / burgundy", whiteSky: "white / blue", whiteSand: "white / sand", whiteBrown: "white / brown", whiteRed: "white / red", whitePeach: "white / peach", whitePink: "white / pink", whiteBlue: "white / blue", milkBrown: "cream / brown", milkBlue: "cream / sky blue", milkNavy: "cream / navy", grayWhite: "gray / white", grayYellow: "gray / yellow", grayPink: "gray / pink", blackWhite: "black / white", blackYellow: "black / yellow", coffee: "coffee brown", emerald: "emerald", milk: "milky",
       cutInfoLabel: "About {{cut}}",
       classicFitInfo: "A unisex option for men and women. One size — oversized.",
@@ -1989,7 +1995,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     });
     function localizedTone(tone) { return toneTranslationKeys[tone] ? t(toneTranslationKeys[tone]) : tone; }
     const garmentTypeTranslation = {
-      "футболка": "tshirtType", "свитшот": "sweatshirtType", "лонгслив": "longsleeveType", "полузип": "halfzipType", "кепка": "capType", "шапка": "beanieType", "худи": "hoodieType", "лонг": "longsleeveType",
+      "футболка": "tshirtType", "свитшот": "sweatshirtType", "лонгслив": "longsleeveType", "куртка": "jacketType", "полузип": "halfzipType", "кепка": "capType", "шапка": "beanieType", "худи": "hoodieType", "лонг": "longsleeveType",
       "classic": "classicFit", "women": "womenFit"
     };
     const englishItemTitle = {
@@ -2043,7 +2049,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     }
     function localizedItemName(name) {
       const sourceName = String(name || "").trim();
-      const match = sourceName.match(/^(Футболка|Свитшот|Лонгслив|Полузип|Кепка|Шапка|Худи)(?=\s|$)(.*)$/i);
+      const match = sourceName.match(/^(Футболка|Свитшот|Лонгслив|Куртка|Полузип|Кепка|Шапка|Худи)(?=\s|$)(.*)$/i);
       const rawModel = (match ? match[2] : sourceName).trim().replace(/^«(.+)»$/, "$1");
       const model = englishItemTitle[rawModel.toLocaleLowerCase("ru")] || rawModel;
       return match ? `${localizedGarmentType(match[1])}${model ? ` ${model}` : ""}` : model;
@@ -3102,11 +3108,116 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ]
       }
     ]
+  },
+  russianorthodox: {
+    country: "Россия",
+    title: "4:13",
+    blurb: "",
+    note: "",
+    items: [
+      {
+        name: "Худи 4:13 ZIP",
+        slug: "hoodie-zip",
+        gender: "unisex",
+        variants: [
+          { tone: "тёмно-синий", color: "#1a2740", size: "S–2XL", price: "", photos: ["img/russianorthodox/hoodie-zip-navy-01.jpg", "img/russianorthodox/hoodie-zip-navy-02.jpg"], photo: "img/russianorthodox/hoodie-zip-navy-01.jpg" }
+        ]
+      },
+      {
+        name: "Куртка ONE THIRTEEN",
+        slug: "jacket-one-thirteen",
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "S–2XL", price: "", photos: ["img/russianorthodox/jacket-one-thirteen-01.jpg", "img/russianorthodox/jacket-one-thirteen-02.jpg", "img/russianorthodox/jacket-one-thirteen-03.jpg"], photo: "img/russianorthodox/jacket-one-thirteen-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка ВСЁ МОГУ",
+        slug: "tee-vse-mogu",
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-vse-mogu-01.jpg", "img/russianorthodox/tee-vse-mogu-02.jpg", "img/russianorthodox/tee-vse-mogu-03.jpg"], photo: "img/russianorthodox/tee-vse-mogu-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка ЗВЕЗДА",
+        slug: "tee-star",
+        gender: "unisex",
+        variants: [
+          { tone: "тёмно-синий", color: "#1a2740", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-star-01.jpg", "img/russianorthodox/tee-star-02.jpg", "img/russianorthodox/tee-star-03.jpg"], photo: "img/russianorthodox/tee-star-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка СЛАВА БОГУ ЗА ВСЕ",
+        slug: "tee-slava-bogu",
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-slava-bogu-01.jpg", "img/russianorthodox/tee-slava-bogu-02.jpg"], photo: "img/russianorthodox/tee-slava-bogu-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка GOD BLESS",
+        slug: "tee-god-bless",
+        gender: "unisex",
+        variants: [
+          { tone: "белый", color: "#f7f4ee", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-god-bless-01.jpg", "img/russianorthodox/tee-god-bless-02.jpg", "img/russianorthodox/tee-god-bless-03.jpg"], photo: "img/russianorthodox/tee-god-bless-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка 4:13",
+        slug: "tee-logo",
+        gender: "unisex",
+        variants: [
+          { tone: "белый", color: "#f7f4ee", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-white-logo-01.jpg", "img/russianorthodox/tee-white-logo-02.jpg", "img/russianorthodox/tee-white-logo-03.jpg"], photo: "img/russianorthodox/tee-white-logo-01.jpg" },
+          { tone: "тёмно-синий", color: "#1a2740", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-navy-logo-01.jpg", "img/russianorthodox/tee-navy-logo-02.jpg", "img/russianorthodox/tee-navy-logo-03.jpg"], photo: "img/russianorthodox/tee-navy-logo-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка ЛАВРА",
+        slug: "tee-lavra",
+        gender: "unisex",
+        variants: [
+          { tone: "белый", color: "#f7f4ee", size: "S–2XL", price: "", photos: ["img/russianorthodox/tee-lavra-01.jpg", "img/russianorthodox/tee-lavra-02.jpg"], photo: "img/russianorthodox/tee-lavra-01.jpg" }
+        ]
+      },
+      {
+        name: "Свитшот GOD BLESS",
+        slug: "sweatshirt-god-bless",
+        gender: "unisex",
+        variants: [
+          { tone: "белый", color: "#f7f4ee", size: "S–2XL", price: "", photos: ["img/russianorthodox/sweatshirt-god-bless-01.jpg"], photo: "img/russianorthodox/sweatshirt-god-bless-01.jpg" }
+        ]
+      },
+      {
+        name: "Лонгслив ИИСУС",
+        slug: "longsleeve-jesus",
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "S–2XL", price: "", photos: ["img/russianorthodox/longsleeve-jesus-01.jpg", "img/russianorthodox/longsleeve-jesus-02.jpg", "img/russianorthodox/longsleeve-jesus-03.jpg", "img/russianorthodox/longsleeve-jesus-04.jpg"], photo: "img/russianorthodox/longsleeve-jesus-01.jpg" }
+        ]
+      },
+      {
+        name: "Кепка ЗВЕЗДА",
+        slug: "cap-star",
+        gender: "unisex",
+        variants: [
+          { tone: "синий", color: "#1a2740", size: "OS", price: "", photos: ["img/russianorthodox/cap-star-blue-01.jpg", "img/russianorthodox/cap-star-blue-02.jpg", "img/russianorthodox/cap-star-03.jpg"], photo: "img/russianorthodox/cap-star-blue-01.jpg" }
+        ]
+      },
+      {
+        name: "Кепка 4:13",
+        slug: "cap-logo",
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "OS", price: "", photos: ["img/russianorthodox/cap-logo-black-01.jpg", "img/russianorthodox/cap-logo-black-02.jpg"], photo: "img/russianorthodox/cap-logo-black-01.jpg" }
+        ]
+      }
+    ]
   }
 };
 
     Object.keys(brands).forEach((id) => {
-      if (id !== "godderob" && id !== "sote" && id !== "art" && id !== "amenshop") delete brands[id];
+      if (id !== "godderob" && id !== "sote" && id !== "art" && id !== "amenshop" && id !== "russianorthodox") delete brands[id];
     });
 
     const home = document.getElementById("home");
@@ -3683,10 +3794,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       "classic-defender": "defender"
     };
 
-    const brandCategoryKeys = ["tshirts", "sweatshirts", "hoodies", "longSleeves", "halfZips", "caps", "beanies"];
+    const brandCategoryKeys = ["tshirts", "sweatshirts", "hoodies", "longSleeves", "jackets", "halfZips", "caps", "beanies"];
     let brandCategoryLabel = {
       all: t("all"), tshirts: t("tshirts"), sweatshirts: t("sweatshirts"),
-      longSleeves: t("longSleeves"), hoodies: t("hoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies")
+      longSleeves: t("longSleeves"), jackets: t("jackets"), hoodies: t("hoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies")
     };
 
     function itemCategory(item) {
@@ -3696,6 +3807,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         [/^свитшот(?:\s|$)/i, "sweatshirts"],
         [/^худи(?:\s|$)/i, "hoodies"],
         [/^лонгслив(?:\s|$)/i, "longSleeves"],
+        [/^куртка(?:\s|$)/i, "jackets"],
         [/^полузип(?:\s|$)/i, "halfZips"],
         [/^кепка(?:\s|$)/i, "caps"],
         [/^шапка(?:\s|$)/i, "beanies"]
@@ -4264,11 +4376,14 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
 
     function groupItemsByCategory(list) {
       const known = brandCategoryKeys
-        .map((category) => ({
+        .map((category, order) => ({
           category,
+          order,
           items: list.filter((item) => itemCategory(item) === category)
         }))
-        .filter(({ items: rows }) => rows.length);
+        .filter(({ items: rows }) => rows.length)
+        .sort((left, right) => right.items.length - left.items.length || left.order - right.order)
+        .map(({ category, items }) => ({ category, items }));
       const other = list.filter((item) => !itemCategory(item));
       if (other.length) known.push({ category: "", items: other });
       return known;
@@ -5000,7 +5115,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       currentLanguage = translations[language] ? language : "ru";
       try { localStorage.setItem("goel-language", currentLanguage); } catch (error) {}
       genderLabel = { all: t("all"), unisex: t("unisex"), women: t("women"), men: t("men") };
-      brandCategoryLabel = { all: t("all"), tshirts: t("tshirts"), sweatshirts: t("sweatshirts"), longSleeves: t("longSleeves"), hoodies: t("hoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies") };
+      brandCategoryLabel = { all: t("all"), tshirts: t("tshirts"), sweatshirts: t("sweatshirts"), longSleeves: t("longSleeves"), jackets: t("jackets"), hoodies: t("hoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies") };
       applyStaticTranslations();
       updateCartBadge();
       if (orderTurnstileWidgetId !== null) void activateOrderTurnstile({ remount: true });
