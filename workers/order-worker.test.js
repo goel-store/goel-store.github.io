@@ -119,13 +119,16 @@ test("returns recently restocked variants with the current availability feed", a
   const keys = stockStorageKeys();
   const recentlyRestocked = { "jesus-lovers-club-men|бежевый": new Date().toISOString() };
   state.values.set(keys.recentlyRestocked, JSON.stringify(recentlyRestocked));
+  state.values.set(keys.everRestocked, JSON.stringify(["jesus-lovers-club-men|бежевый", "name|графитовый"]));
   const request = new Request("https://goel-order-api.o-el.workers.dev/stock", {
     headers: { Origin: "https://goel-store.github.io" }
   });
 
   const response = await worker.fetch(request, env);
   assert.equal(response.status, 200);
-  assert.deepEqual((await response.json()).recentlyRestocked, recentlyRestocked);
+  const body = await response.json();
+  assert.deepEqual(body.recentlyRestocked, recentlyRestocked);
+  assert.deepEqual(body.everRestocked, ["jesus-lovers-club-men|бежевый", "name|графитовый"]);
 });
 
 test("accepts a verified order from the branded Pages origin", async () => {

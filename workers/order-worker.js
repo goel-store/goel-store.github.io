@@ -358,8 +358,8 @@ export default {
       if (request.method !== "GET") return jsonResponse({ error: "Method not allowed" }, 405, corsHeaders);
       if (!corsHeaders["Access-Control-Allow-Origin"]) return jsonResponse({ error: "Origin not allowed" }, 403, {});
       try {
-        const { feed, lastSuccessAt, recentlyRestocked } = await readFreshStock(env);
-        return jsonResponse({ ...feed, recentlyRestocked, lastSyncedAt: lastSuccessAt, staleAfterSeconds: maxStockAgeMs / 1000 }, 200, corsHeaders);
+        const { feed, lastSuccessAt, recentlyRestocked, everRestocked } = await readFreshStock(env);
+        return jsonResponse({ ...feed, recentlyRestocked, everRestocked, lastSyncedAt: lastSuccessAt, staleAfterSeconds: maxStockAgeMs / 1000 }, 200, corsHeaders);
       } catch (error) {
         console.error("Could not read current stock feed", error);
         return jsonResponse({ error: "stock_unavailable" }, 503, corsHeaders);

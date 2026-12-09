@@ -1,6 +1,7 @@
 const stockFeedKey = "stock:godderob:feed";
 const stockSyncStatusKey = "stock:godderob:sync-status";
 const recentlyRestockedKey = "stock:godderob:recently-restocked";
+const everRestockedKey = "stock:godderob:ever-restocked";
 const maxPublicOrderQuantity = 3;
 export const maxStockAgeMs = 45 * 60 * 1000;
 export const restockWindowMs = 14 * 24 * 60 * 60 * 1000;
@@ -286,11 +287,15 @@ function applyTemporaryManualStock(feed) {
   };
 }
 
+function isRestockKey(key) {
+  return /^[a-z0-9-]+\|[a-z0-9а-я]+$/u.test(key);
+}
+
 function activeRestocks(restocks, nowMs) {
   return Object.fromEntries(Object.entries(restocks || {})
     .filter(([key, value]) => {
       const timestamp = Date.parse(value);
-      return /^[a-z0-9-]+\|[a-z0-9а-я]+$/u.test(key)
+      return isRestockKey(key)
         && Number.isFinite(timestamp)
         && timestamp <= nowMs
         && nowMs - timestamp < restockWindowMs;
@@ -301,6 +306,29 @@ function activeRestocks(restocks, nowMs) {
 function variantHasSizes(feed, slug, tone) {
   const sizes = feed?.availableSizes?.[slug]?.[tone];
   return Array.isArray(sizes) && sizes.length > 0;
+}
+
+function collectRestockedKeys(currentFeed, nextFeed) {
+  if (!currentFeed?.availableSizes || !Array.isArray(currentFeed.managedVariants)) return [];
+  const keys = [];
+  for (const [slug, tones] of Object.entries(nextFeed.availableSizes || {})) {
+    for (const [tone, sizes] of Object.entries(tones)) {
+      if (!Array.isArray(sizes) || !sizes.length) continue;
+      const key = `${slug}|${normalize(tone)}`;
+      if (!currentFeed.managedVariants.includes(key)) continue;
+      if (!variantHasSizes(currentFeed, slug, tone)) keys.push(key);
+    }
+  }
+  return keys;
+}
+
+function updateRestockHistory(currentFeed, nextFeed, previousHistory, previousRestocks) {
+  const history = new Set(Array.isArray(previousHistory) ? previousHistory.filter(isRestockKey) : []);
+  for (const key of Object.keys(previousRestocks || {})) {
+    if (isRestockKey(key)) history.add(key);
+  }
+  for (const key of collectRestockedKeys(currentFeed, nextFeed)) history.add(key);
+  return [...history].sort();
 }
 
 function updateRestocks(currentFeed, nextFeed, previousRestocks, now) {
@@ -326,32 +354,29 @@ function updateRestocks(currentFeed, nextFeed, previousRestocks, now) {
   }
 
   // Mark variants that just returned from zero stock.
-  for (const [slug, tones] of Object.entries(nextFeed.availableSizes)) {
-    for (const [tone, sizes] of Object.entries(tones)) {
-      if (!Array.isArray(sizes) || !sizes.length) continue;
-      const key = `${slug}|${normalize(tone)}`;
-      if (!currentFeed.managedVariants.includes(key)) continue;
-      if (!variantHasSizes(currentFeed, slug, tone)) {
-        restocks[key] = now.toISOString();
-      }
-    }
+  for (const key of collectRestockedKeys(currentFeed, nextFeed)) {
+    restocks[key] = now.toISOString();
   }
   return Object.fromEntries(Object.entries(restocks).sort(([left], [right]) => left.localeCompare(right)));
 }
 
 export async function readFreshStock(env, now = Date.now()) {
   if (!env.ORDER_TRACKING) throw new Error("Stock storage is not configured");
-  const [feed, status, restocks] = await Promise.all([
+  const [feed, status, restocks, restockHistory] = await Promise.all([
     env.ORDER_TRACKING.get(stockFeedKey, "json"),
     env.ORDER_TRACKING.get(stockSyncStatusKey, "json"),
-    env.ORDER_TRACKING.get(recentlyRestockedKey, "json")
+    env.ORDER_TRACKING.get(recentlyRestockedKey, "json"),
+    env.ORDER_TRACKING.get(everRestockedKey, "json")
   ]);
   const lastSuccessAt = status?.lastSuccessAt;
   const lastSuccess = Date.parse(lastSuccessAt || "");
   if (!feed || !Number.isFinite(lastSuccess) || lastSuccess > now || now - lastSuccess > maxStockAgeMs) {
     throw new Error("Stock feed is missing or stale");
   }
-  return { feed, lastSuccessAt, recentlyRestocked: activeRestocks(restocks, now) };
+  const recentlyRestocked = activeRestocks(restocks, now);
+  const everRestocked = new Set(Array.isArray(restockHistory) ? restockHistory.filter(isRestockKey) : []);
+  for (const key of Object.keys(recentlyRestocked)) everRestocked.add(key);
+  return { feed, lastSuccessAt, recentlyRestocked, everRestocked: [...everRestocked].sort() };
 }
 
 export async function syncGodderobStock(env, now = new Date()) {
@@ -369,15 +394,20 @@ export async function syncGodderobStock(env, now = new Date()) {
     const csvText = await response.text();
     if (csvText.length > 2_000_000) throw new Error("Stock CSV is too large");
     const nextFeed = parseGodderobStock(csvText);
-    const [currentFeed, currentRestocks] = await Promise.all([
+    const [currentFeed, currentRestocks, currentHistory] = await Promise.all([
       env.ORDER_TRACKING.get(stockFeedKey, "json"),
-      env.ORDER_TRACKING.get(recentlyRestockedKey, "json")
+      env.ORDER_TRACKING.get(recentlyRestockedKey, "json"),
+      env.ORDER_TRACKING.get(everRestockedKey, "json")
     ]);
     const nextRestocks = updateRestocks(currentFeed, nextFeed, currentRestocks, now);
+    const nextHistory = updateRestockHistory(currentFeed, nextFeed, currentHistory, currentRestocks);
     const changed = JSON.stringify(currentFeed) !== JSON.stringify(nextFeed);
     if (changed) await env.ORDER_TRACKING.put(stockFeedKey, JSON.stringify(nextFeed));
     if (JSON.stringify(currentRestocks || {}) !== JSON.stringify(nextRestocks)) {
       await env.ORDER_TRACKING.put(recentlyRestockedKey, JSON.stringify(nextRestocks), { expirationTtl: restockWindowSeconds });
+    }
+    if (JSON.stringify(currentHistory || []) !== JSON.stringify(nextHistory)) {
+      await env.ORDER_TRACKING.put(everRestockedKey, JSON.stringify(nextHistory));
     }
 
     const status = { lastAttemptAt, lastSuccessAt: lastAttemptAt, changed, errorCode: null };
@@ -396,5 +426,5 @@ export async function syncGodderobStock(env, now = new Date()) {
 }
 
 export function stockStorageKeys() {
-  return { feed: stockFeedKey, status: stockSyncStatusKey, recentlyRestocked: recentlyRestockedKey };
+  return { feed: stockFeedKey, status: stockSyncStatusKey, recentlyRestocked: recentlyRestockedKey, everRestocked: everRestockedKey };
 }

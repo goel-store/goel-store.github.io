@@ -136,12 +136,16 @@ test("records a managed variant returning from out of stock for 14 days", async 
   await syncGodderobStock(env, returnedAt);
   const expected = { "jesus-lovers-club-men|бежевый": returnedAt.toISOString() };
   assert.deepEqual(JSON.parse(storage.values.get(keys.recentlyRestocked)), expected);
+  assert.deepEqual(JSON.parse(storage.values.get(keys.everRestocked)), ["jesus-lovers-club-men|бежевый"]);
   assert.deepEqual((await readFreshStock(env, returnedAt.getTime())).recentlyRestocked, expected);
+  assert.deepEqual((await readFreshStock(env, returnedAt.getTime())).everRestocked, ["jesus-lovers-club-men|бежевый"]);
 
   const afterWindow = new Date(returnedAt.getTime() + restockWindowMs + 1);
   await syncGodderobStock(env, afterWindow);
   assert.deepEqual(JSON.parse(storage.values.get(keys.recentlyRestocked)), {});
+  assert.deepEqual(JSON.parse(storage.values.get(keys.everRestocked)), ["jesus-lovers-club-men|бежевый"]);
   assert.deepEqual((await readFreshStock(env, afterWindow.getTime())).recentlyRestocked, {});
+  assert.deepEqual((await readFreshStock(env, afterWindow.getTime())).everRestocked, ["jesus-lovers-club-men|бежевый"]);
 });
 
 test("clears the restocked badge when a variant goes out of stock again", async () => {
@@ -166,4 +170,5 @@ test("clears the restocked badge when a variant goes out of stock again", async 
   const goneAgainAt = new Date(returnedAt.getTime() + 15 * 60_000);
   await syncGodderobStock(env, goneAgainAt);
   assert.deepEqual(JSON.parse(storage.values.get(keys.recentlyRestocked)), {});
+  assert.deepEqual(JSON.parse(storage.values.get(keys.everRestocked)), ["jesus-lovers-club-men|бежевый"]);
 });
