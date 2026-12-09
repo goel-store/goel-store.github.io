@@ -3527,6 +3527,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     }
 
     let recentlyRestockedKeys = new Set();
+    let everRestockedKeys = new Set();
 
     function variantInStock(variant) {
       return !variant.stockManaged || variant.stockAvailable;
@@ -3534,6 +3535,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
 
     function itemInStock(item) {
       return item.variants.some(variantInStock);
+    }
+
+    function variantRecentlyRestocked(item, variant) {
+      return variantInStock(variant) && recentlyRestockedKeys.has(stockKey(item, variant));
     }
 
     function preserveSizeCharts() {
@@ -3569,6 +3574,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
           throw new Error("Availability feed has no order limits");
         }
         recentlyRestockedKeys = new Set(Object.keys(feed.recentlyRestocked || {}));
+        everRestockedKeys = new Set([
+          ...(Array.isArray(feed.everRestocked) ? feed.everRestocked : []),
+          ...Object.keys(feed.recentlyRestocked || {})
+        ]);
         const managed = new Set(feed.managedVariants);
         Object.values(brands).forEach((data) => {
           data.items.forEach((item) => item.variants.forEach((variant) => {
@@ -4419,16 +4428,18 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       // Distinct photos → one card per color; shared photo (beanies) → one card for the product.
       const productOrder = new Map(products.map(({ item }, index) => [item, index]));
       const arrivals = products.flatMap(({ id, item }) => {
-        if (item.newArrival !== true) return [];
-        const photos = item.variants.map((variant) => (variant.photos && variant.photos[0]) || variant.photo || "");
+        if (item.newArrival !== true || !itemInStock(item)) return [];
+        if (item.variants.some((variant) => everRestockedKeys.has(stockKey(item, variant)))) return [];
+        const availableVariants = item.variants.filter(variantInStock);
+        const photos = availableVariants.map((variant) => (variant.photos && variant.photos[0]) || variant.photo || "");
         const uniquePhotos = new Set(photos.filter(Boolean));
         if (uniquePhotos.size <= 1) return [{ id, item }];
-        return item.variants.map((variant) => ({ id, item, variant }));
+        return availableVariants.map((variant) => ({ id, item, variant }));
       }).sort((left, right) => (productOrder.get(right.item) ?? 0) - (productOrder.get(left.item) ?? 0));
       const restocked = products.filter(({ item }) => itemInStock(item)).map(({ id, item }) => ({
         id,
         item,
-        tones: item.variants.filter((variant) => variantInStock(variant) && recentlyRestockedKeys.has(stockKey(item, variant))).map((variant) => variant.tone)
+        tones: item.variants.filter((variant) => variantRecentlyRestocked(item, variant)).map((variant) => variant.tone)
       })).filter(({ tones }) => tones.length);
       newSection.hidden = arrivals.length === 0;
       newItems.classList.add("product-rail");
