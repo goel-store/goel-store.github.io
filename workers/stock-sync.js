@@ -163,9 +163,10 @@ export function parseGodderobStock(csvText) {
       articleBalances.set(currentArticle, entry);
     }
 
+    const balanceMismatches = [];
     for (const [article, { movementTotal, balance }] of articleBalances) {
       if (movementTotal !== balance) {
-        throw new Error("Stock ledger movements do not match the reported balances");
+        balanceMismatches.push({ article, movementTotal, balance });
       }
       const oneSizeTarget = sheetPrefixes[normalize(article)];
       if (oneSizeTarget) {
@@ -182,6 +183,12 @@ export function parseGodderobStock(csvText) {
       const [slug, tone] = target;
       const key = JSON.stringify([slug, tone, size]);
       quantities.set(key, (quantities.get(key) || 0) + balance);
+    }
+    if (balanceMismatches.length) {
+      console.warn(
+        `Stock ledger movements do not match reported balances for ${balanceMismatches.length} article(s); using the latest reported balance.`,
+        balanceMismatches.slice(0, 10)
+      );
     }
   } else {
     for (const row of rows) {

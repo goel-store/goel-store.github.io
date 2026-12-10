@@ -78,9 +78,11 @@ test("rejects malformed, unmapped, and empty stock CSVs rather than publishing e
   assert.throws(() => parseGodderobStock("Артикул_размера,Размер,Общий остаток\nUnknown product_M,M,5\n"), /No mapped positive stock rows/);
 });
 
-test("rejects a ledger when its signed movements do not reconcile with the balance", () => {
+test("uses the latest reported balance when ledger movements do not reconcile", () => {
   const csv = "Артикул_размера,Тип,Кол-во,Остаток\nJesus lovers беж_S,Приход,4,3\n";
-  assert.throws(() => parseGodderobStock(csv), /movements do not match/);
+  const feed = parseGodderobStock(csv);
+  assert.deepEqual(feed.availableSizes["jesus-lovers-club-men"]["бежевый"], ["S"]);
+  assert.equal(feed.maxOrderable["jesus-lovers-club-men"]["бежевый"].S, 3);
 });
 
 test("reads only fresh stock feeds", async () => {
