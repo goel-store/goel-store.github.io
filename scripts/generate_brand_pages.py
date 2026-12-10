@@ -117,6 +117,7 @@ SIMPLE_PAGES = {
 }
 
 DROP_PATTERNS = [
+    r'\n\s*<base href="/"[^>]*>',
     r'\n\s*<meta name="description"[^>]*>',
     r'\n\s*<link rel="canonical"[^>]*>',
     r'\n\s*<meta property="og:[^"]+"[^>]*>',
