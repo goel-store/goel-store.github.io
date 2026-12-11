@@ -489,6 +489,7 @@
     .stock[hidden] { display: none; }
     .ahead { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
     .order { margin: 16px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    #choice.is-limit { color: var(--accent); font-weight: 650; }
     .product { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: stretch; }
     .product-cloth {
       aspect-ratio: 1 / 1;
@@ -541,8 +542,9 @@
     .cart-line-meta { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
     .cart-line-price { margin: 8px 0 0; font-size: 14px; }
     .cart-line-unavailable { margin: 7px 0 0; color: #9b302a; font-size: 13px; }
-    .cart-line-limit { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
-    .cart-line-controls { display: flex; align-items: center; gap: 7px; }
+    .cart-line-limit { margin: 0; color: var(--accent); font-weight: 650; font-size: 12px; line-height: 1.35; text-align: right; max-width: 190px; }
+    .cart-line-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .cart-line-buttons { display: flex; align-items: center; gap: 7px; }
     .cart-quantity-button, .cart-remove { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); background: var(--paper); font-size: 18px; text-align: center; }
     .cart-quantity-button:hover, .cart-remove:hover { border-color: #cfc6bb; background: #f3efe8; }
     .cart-quantity { min-width: 22px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -934,7 +936,8 @@
       .buy { width: 100%; text-align: center; }
       .cart-line { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 10px; }
       .cart-image { width: 76px; }
-      .cart-line-controls { grid-column: 2; justify-self: start; }
+      .cart-line-controls { grid-column: 2; justify-self: start; align-items: flex-start; }
+      .cart-line-limit { text-align: left; }
       .cart-footer { align-items: stretch; flex-direction: column; }
       .cart-checkout { width: 100%; }
       .order-form { padding: 18px; }
@@ -1475,7 +1478,8 @@
       .brand b { font-size: 14px; }
       .cart-line { grid-template-columns: 72px minmax(0, 1fr); gap: 11px; padding: 10px; }
       .cart-image { width: 72px; }
-      .cart-line-controls { grid-column: 2; justify-self: start; }
+      .cart-line-controls { grid-column: 2; justify-self: start; align-items: flex-start; }
+      .cart-line-limit { text-align: left; }
       .cart-footer { align-items: stretch; flex-direction: column; }
       .cart-checkout { width: 100%; }
       .filters .filter-toggle, .filters .filter-reset { min-height: 40px; padding: 7px 11px; }
@@ -4017,7 +4021,9 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     }
 
     function writeChoice(size) {
-      document.getElementById("choice").textContent = size
+      const choice = document.getElementById("choice");
+      choice.classList.remove("is-limit");
+      choice.textContent = size
         ? t("selectedSizeMessage", { size })
         : t("chooseSizeBeforeOrder");
     }
@@ -4131,7 +4137,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         const limitMessage = detail.available && line.quantity >= detail.maxOrderQuantity
           ? `<p class="cart-line-limit">${escapeCartHtml(t("cartMaxStockReached"))}</p>`
           : "";
-        return `<article class="cart-line">${image}<div class="cart-line-copy"><h2 class="cart-line-title"><button type="button" class="cart-product-link" data-cart-action="open" data-cart-index="${index}">${escapeCartHtml(detail.product)}</button></h2><p class="cart-line-meta">${escapeCartHtml(detail.brand)} · ${escapeCartHtml(options)}</p><p class="cart-line-price">${escapeCartHtml(detail.price)}</p>${unavailableMessage}${limitMessage}</div><div class="cart-line-controls"><button type="button" class="cart-quantity-button cart-focus" data-cart-action="decrease" data-cart-index="${index}" aria-label="${escapeCartHtml(t("decreaseQuantity"))}"${line.quantity <= 1 ? " disabled" : ""}>−</button><span class="cart-quantity">${line.quantity}</span><button type="button" class="cart-quantity-button cart-focus" data-cart-action="increase" data-cart-index="${index}" aria-label="${escapeCartHtml(t("increaseQuantity"))}"${line.quantity >= detail.maxOrderQuantity ? " disabled" : ""}>+</button><button type="button" class="cart-remove cart-focus" data-cart-action="remove" data-cart-index="${index}" aria-label="${escapeCartHtml(t("removeCartItem"))}">×</button></div></article>`;
+        return `<article class="cart-line">${image}<div class="cart-line-copy"><h2 class="cart-line-title"><button type="button" class="cart-product-link" data-cart-action="open" data-cart-index="${index}">${escapeCartHtml(detail.product)}</button></h2><p class="cart-line-meta">${escapeCartHtml(detail.brand)} · ${escapeCartHtml(options)}</p><p class="cart-line-price">${escapeCartHtml(detail.price)}</p>${unavailableMessage}</div><div class="cart-line-controls"><div class="cart-line-buttons"><button type="button" class="cart-quantity-button cart-focus" data-cart-action="decrease" data-cart-index="${index}" aria-label="${escapeCartHtml(t("decreaseQuantity"))}"${line.quantity <= 1 ? " disabled" : ""}>−</button><span class="cart-quantity">${line.quantity}</span><button type="button" class="cart-quantity-button cart-focus" data-cart-action="increase" data-cart-index="${index}" aria-label="${escapeCartHtml(t("increaseQuantity"))}"${line.quantity >= detail.maxOrderQuantity ? " disabled" : ""}>+</button><button type="button" class="cart-remove cart-focus" data-cart-action="remove" data-cart-index="${index}" aria-label="${escapeCartHtml(t("removeCartItem"))}">×</button></div>${limitMessage}</div></article>`;
       }).join("");
       window.requestAnimationFrame(() => observeScrollBlocks(list));
       document.getElementById("cart-empty").hidden = cartLines.length > 0;
@@ -4153,6 +4159,8 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
 
     function addCurrentToCart() {
       if (!currentBrand || !currentItem) return;
+      const choice = document.getElementById("choice");
+      choice.classList.remove("is-limit");
       const variant = currentItem.variants[currentTone] || currentItem.variants[0];
       const sizes = sizeChartForVariant(currentItem, variant);
       const available = availableSizeSet(variant);
@@ -4177,7 +4185,8 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ? Math.min(3, Number(variant.maxOrderable?.[selectedSize] || (variant.stockAvailable ? 1 : 0)))
         : 99;
       if (existing && existing.quantity >= maxOrderQuantity) {
-        document.getElementById("choice").textContent = t("cartMaxStockReached");
+        choice.textContent = t("cartMaxStockReached");
+        choice.classList.add("is-limit");
         return;
       }
       if (!existing && maxOrderQuantity < 1) return;
@@ -4923,6 +4932,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       buyButton.textContent = unavailable ? t("unavailable") : t("addToCart");
       const choice = document.getElementById("choice");
       choice.hidden = unavailable;
+      choice.classList.remove("is-limit");
       choice.textContent = unavailable
         ? ""
         : chart.length ? t("chooseSize") : t("pressOrderToRequest");
