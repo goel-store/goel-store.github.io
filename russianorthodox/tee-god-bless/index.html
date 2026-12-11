@@ -1519,6 +1519,7 @@
           <div class="submenu-list" id="catalog-submenu" hidden>
             <button type="button" data-catalog="tshirts" data-i18n="tshirts">Футболки</button>
             <button type="button" data-catalog="sweatshirts" data-i18n="sweatshirts">Свитшоты</button>
+            <button type="button" data-catalog="zipHoodies" data-i18n="zipHoodies">Зип-худи</button>
             <button type="button" data-catalog="longSleeves" data-i18n="longSleeves">Лонгсливы</button>
             <button type="button" data-catalog="jackets" data-i18n="jackets">Куртки</button>
             <button type="button" data-catalog="halfZips" data-i18n="halfZips">Полузипы</button>
@@ -1980,10 +1981,10 @@ light: "светлый", dark: "тёмный", green: "зелёный", sky: "г
     Object.assign(translations.be, { newArrivalsTitle: "Навінкі", newArrivalBadge: "Навінка", restockedTitle: "Зноў у наяўнасці", restockedBadge: "Зноў у наяўнасці" });
     Object.assign(translations.uk, { newArrivalsTitle: "Новинки", newArrivalBadge: "Новинка", restockedTitle: "Знову в наявності", restockedBadge: "Знову в наявності" });
     Object.assign(translations.en, { newArrivalsTitle: "New arrivals", newArrivalBadge: "New", restockedTitle: "Back in stock", restockedBadge: "Back in stock" });
-Object.assign(translations.ru, { hoodies: "Худи", orange: "оранжевый", yellow: "жёлтый", purple: "фиолетовый" });
-Object.assign(translations.be, { hoodies: "Худзі", orange: "аранжавы", yellow: "жоўты", purple: "фіялетавы" });
-Object.assign(translations.uk, { hoodies: "Худі", orange: "помаранчевий", yellow: "жовтий", purple: "фіолетовий" });
-Object.assign(translations.en, { hoodies: "Hoodies", orange: "orange", yellow: "yellow", purple: "purple" });
+Object.assign(translations.ru, { hoodies: "Худи", zipHoodies: "Зип-худи", orange: "оранжевый", yellow: "жёлтый", purple: "фиолетовый" });
+Object.assign(translations.be, { hoodies: "Худзі", zipHoodies: "Зіп-худзі", orange: "аранжавы", yellow: "жоўты", purple: "фіялетавы" });
+Object.assign(translations.uk, { hoodies: "Худі", zipHoodies: "Зіп-худі", orange: "помаранчевий", yellow: "жовтий", purple: "фіолетовий" });
+Object.assign(translations.en, { hoodies: "Hoodies", zipHoodies: "Zip hoodies", orange: "orange", yellow: "yellow", purple: "purple" });
 Object.assign(translations.ru, { confirmTitle: "Проверьте заявку", confirmHint: "Заявка будет отправлена в таком виде.", confirmSend: "Подтвердить и отправить", confirmEdit: "Изменить данные", confirmBuyer: "Покупатель", confirmQuantity: "Количество", confirmDelivery: "Доставка", confirmPage: "Страница" });
 Object.assign(translations.be, { confirmTitle: "Праверце заяўку", confirmHint: "Заяўка будзе адпраўлена ў такім выглядзе.", confirmSend: "Пацвердзіць і адправіць", confirmEdit: "Змяніць даныя", confirmBuyer: "Пакупнік", confirmQuantity: "Колькасць", confirmDelivery: "Дастаўка", confirmPage: "Старонка" });
 Object.assign(translations.uk, { confirmTitle: "Перевірте заявку", confirmHint: "Заявка буде надіслана в такому вигляді.", confirmSend: "Підтвердити й надіслати", confirmEdit: "Змінити дані", confirmBuyer: "Покупець", confirmQuantity: "Кількість", confirmDelivery: "Доставка", confirmPage: "Сторінка" });
@@ -3128,6 +3129,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Худи 4:13 ZIP",
         slug: "hoodie-zip",
+        category: "zipHoodies",
         gender: "unisex",
         variants: [
           { tone: "тёмно-синий", color: "#1a2740", size: "S–2XL", price: "11413 ₽", photos: ["img/russianorthodox/hoodie-zip-navy-01.jpg", "img/russianorthodox/hoodie-zip-navy-02.jpg"], photo: "img/russianorthodox/hoodie-zip-navy-01.jpg" }
@@ -3813,17 +3815,20 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       "classic-defender": "defender"
     };
 
-    const brandCategoryKeys = ["tshirts", "sweatshirts", "hoodies", "longSleeves", "jackets", "halfZips", "caps", "beanies"];
+    const brandCategoryKeys = ["tshirts", "sweatshirts", "hoodies", "zipHoodies", "longSleeves", "jackets", "halfZips", "caps", "beanies"];
     let brandCategoryLabel = {
       all: t("all"), tshirts: t("tshirts"), sweatshirts: t("sweatshirts"),
-      longSleeves: t("longSleeves"), jackets: t("jackets"), hoodies: t("hoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies")
+      longSleeves: t("longSleeves"), jackets: t("jackets"), hoodies: t("hoodies"), zipHoodies: t("zipHoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies")
     };
 
     function itemCategory(item) {
+      const explicit = String(item?.category || "").trim();
+      if (brandCategoryKeys.includes(explicit)) return explicit;
       const name = String(item?.name || "").trim();
       const categories = [
         [/^футболка(?:\s|$)/i, "tshirts"],
         [/^свитшот(?:\s|$)/i, "sweatshirts"],
+        [/^зип-худи(?:\s|$)/i, "zipHoodies"],
         [/^худи(?:\s|$)/i, "hoodies"],
         [/^лонгслив(?:\s|$)/i, "longSleeves"],
         [/^куртка(?:\s|$)/i, "jackets"],
@@ -5136,7 +5141,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       currentLanguage = translations[language] ? language : "ru";
       try { localStorage.setItem("goel-language", currentLanguage); } catch (error) {}
       genderLabel = { all: t("all"), unisex: t("unisex"), women: t("women"), men: t("men") };
-      brandCategoryLabel = { all: t("all"), tshirts: t("tshirts"), sweatshirts: t("sweatshirts"), longSleeves: t("longSleeves"), jackets: t("jackets"), hoodies: t("hoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies") };
+      brandCategoryLabel = { all: t("all"), tshirts: t("tshirts"), sweatshirts: t("sweatshirts"), longSleeves: t("longSleeves"), jackets: t("jackets"), hoodies: t("hoodies"), zipHoodies: t("zipHoodies"), halfZips: t("halfZips"), caps: t("caps"), beanies: t("beanies") };
       applyStaticTranslations();
       updateCartBadge();
       if (orderTurnstileWidgetId !== null) void activateOrderTurnstile({ remount: true });
