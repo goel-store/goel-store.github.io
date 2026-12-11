@@ -546,6 +546,7 @@
     .cart-line-meta { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
     .cart-line-price { margin: 8px 0 0; font-size: 14px; }
     .cart-line-unavailable { margin: 7px 0 0; color: #9b302a; font-size: 13px; }
+    .cart-line-limit { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
     .cart-line-controls { display: flex; align-items: center; gap: 7px; }
     .cart-quantity-button, .cart-remove { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); background: var(--paper); font-size: 18px; text-align: center; }
     .cart-quantity-button:hover, .cart-remove:hover { border-color: #cfc6bb; background: #f3efe8; }
@@ -1985,6 +1986,10 @@ Object.assign(translations.ru, { hoodies: "Худи", zipHoodies: "Зип-худ
 Object.assign(translations.be, { hoodies: "Худзі", zipHoodies: "Зіп-худзі", orange: "аранжавы", yellow: "жоўты", purple: "фіялетавы" });
 Object.assign(translations.uk, { hoodies: "Худі", zipHoodies: "Зіп-худі", orange: "помаранчевий", yellow: "жовтий", purple: "фіолетовий" });
 Object.assign(translations.en, { hoodies: "Hoodies", zipHoodies: "Zip hoodies", orange: "orange", yellow: "yellow", purple: "purple" });
+Object.assign(translations.ru, { cartMaxStockReached: "Больше в наличии нет" });
+Object.assign(translations.be, { cartMaxStockReached: "Больш у наяўнасці няма" });
+Object.assign(translations.uk, { cartMaxStockReached: "Більше в наявності немає" });
+Object.assign(translations.en, { cartMaxStockReached: "No more items in stock" });
 Object.assign(translations.ru, { confirmTitle: "Проверьте заявку", confirmHint: "Заявка будет отправлена в таком виде.", confirmSend: "Подтвердить и отправить", confirmEdit: "Изменить данные", confirmBuyer: "Покупатель", confirmQuantity: "Количество", confirmDelivery: "Доставка", confirmPage: "Страница" });
 Object.assign(translations.be, { confirmTitle: "Праверце заяўку", confirmHint: "Заяўка будзе адпраўлена ў такім выглядзе.", confirmSend: "Пацвердзіць і адправіць", confirmEdit: "Змяніць даныя", confirmBuyer: "Пакупнік", confirmQuantity: "Колькасць", confirmDelivery: "Дастаўка", confirmPage: "Старонка" });
 Object.assign(translations.uk, { confirmTitle: "Перевірте заявку", confirmHint: "Заявка буде надіслана в такому вигляді.", confirmSend: "Підтвердити й надіслати", confirmEdit: "Змінити дані", confirmBuyer: "Покупець", confirmQuantity: "Кількість", confirmDelivery: "Доставка", confirmPage: "Сторінка" });
@@ -4128,7 +4133,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ].filter(Boolean).join(" · ");
         const image = detail.photo ? `<img class="cart-image" src="${escapeCartHtml(detail.photo)}" alt="" loading="lazy">` : `<span class="cart-image"></span>`;
         const unavailableMessage = detail.available ? "" : `<p class="cart-line-unavailable">${escapeCartHtml(line.quantity > detail.maxOrderQuantity ? t("cartInsufficientStock") : t("cartUnavailable"))}</p>`;
-        return `<article class="cart-line">${image}<div class="cart-line-copy"><h2 class="cart-line-title"><button type="button" class="cart-product-link" data-cart-action="open" data-cart-index="${index}">${escapeCartHtml(detail.product)}</button></h2><p class="cart-line-meta">${escapeCartHtml(detail.brand)} · ${escapeCartHtml(options)}</p><p class="cart-line-price">${escapeCartHtml(detail.price)}</p>${unavailableMessage}</div><div class="cart-line-controls"><button type="button" class="cart-quantity-button cart-focus" data-cart-action="decrease" data-cart-index="${index}" aria-label="${escapeCartHtml(t("decreaseQuantity"))}"${line.quantity <= 1 ? " disabled" : ""}>−</button><span class="cart-quantity">${line.quantity}</span><button type="button" class="cart-quantity-button cart-focus" data-cart-action="increase" data-cart-index="${index}" aria-label="${escapeCartHtml(t("increaseQuantity"))}"${line.quantity >= detail.maxOrderQuantity ? " disabled" : ""}>+</button><button type="button" class="cart-remove cart-focus" data-cart-action="remove" data-cart-index="${index}" aria-label="${escapeCartHtml(t("removeCartItem"))}">×</button></div></article>`;
+        const limitMessage = detail.available && line.quantity >= detail.maxOrderQuantity
+          ? `<p class="cart-line-limit">${escapeCartHtml(t("cartMaxStockReached"))}</p>`
+          : "";
+        return `<article class="cart-line">${image}<div class="cart-line-copy"><h2 class="cart-line-title"><button type="button" class="cart-product-link" data-cart-action="open" data-cart-index="${index}">${escapeCartHtml(detail.product)}</button></h2><p class="cart-line-meta">${escapeCartHtml(detail.brand)} · ${escapeCartHtml(options)}</p><p class="cart-line-price">${escapeCartHtml(detail.price)}</p>${unavailableMessage}${limitMessage}</div><div class="cart-line-controls"><button type="button" class="cart-quantity-button cart-focus" data-cart-action="decrease" data-cart-index="${index}" aria-label="${escapeCartHtml(t("decreaseQuantity"))}"${line.quantity <= 1 ? " disabled" : ""}>−</button><span class="cart-quantity">${line.quantity}</span><button type="button" class="cart-quantity-button cart-focus" data-cart-action="increase" data-cart-index="${index}" aria-label="${escapeCartHtml(t("increaseQuantity"))}"${line.quantity >= detail.maxOrderQuantity ? " disabled" : ""}>+</button><button type="button" class="cart-remove cart-focus" data-cart-action="remove" data-cart-index="${index}" aria-label="${escapeCartHtml(t("removeCartItem"))}">×</button></div></article>`;
       }).join("");
       window.requestAnimationFrame(() => observeScrollBlocks(list));
       document.getElementById("cart-empty").hidden = cartLines.length > 0;
@@ -4174,7 +4182,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ? Math.min(3, Number(variant.maxOrderable?.[selectedSize] || (variant.stockAvailable ? 1 : 0)))
         : 99;
       if (existing && existing.quantity >= maxOrderQuantity) {
-        document.getElementById("choice").textContent = t("cartInsufficientStock");
+        document.getElementById("choice").textContent = t("cartMaxStockReached");
         return;
       }
       if (!existing && maxOrderQuantity < 1) return;
