@@ -64,12 +64,15 @@ test("temporarily opens beanies at quantity 1 until the sheet lists them", () =>
   assert.deepEqual(feed.availableSizes["godderob-beanies"]["бордовый"], ["OS"]);
   assert.deepEqual(feed.availableSizes["godderob-beanies"]["бежевый"], ["OS"]);
   assert.deepEqual(feed.availableSizes["godderob-beanies"]["тёмно-зелёный"], ["OS"]);
+  assert.deepEqual(feed.availableSizes["godderob-beanies"]["чёрный"], ["OS"]);
   assert.equal(feed.maxOrderable["godderob-beanies"]["бордовый"].OS, 1);
   assert.equal(feed.maxOrderable["godderob-beanies"]["бежевый"].OS, 1);
   assert.equal(feed.maxOrderable["godderob-beanies"]["тёмно-зелёный"].OS, 1);
+  assert.equal(feed.maxOrderable["godderob-beanies"]["чёрный"].OS, 1);
   assert.ok(feed.managedVariants.includes("godderob-beanies|бордовый"));
   assert.ok(feed.managedVariants.includes("godderob-beanies|бежевый"));
   assert.ok(feed.managedVariants.includes("godderob-beanies|темнозеленый"));
+  assert.ok(feed.managedVariants.includes("godderob-beanies|черный"));
 });
 
 test("rejects malformed, unmapped, and empty stock CSVs rather than publishing empty availability", () => {

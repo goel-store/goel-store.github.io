@@ -254,7 +254,8 @@ export function parseGodderobStock(csvText) {
 const temporaryManualStock = [
   { slug: "godderob-beanies", tone: "бордовый", size: "OS", quantity: 1 },
   { slug: "godderob-beanies", tone: "бежевый", size: "OS", quantity: 1 },
-  { slug: "godderob-beanies", tone: "тёмно-зелёный", size: "OS", quantity: 1 }
+  { slug: "godderob-beanies", tone: "тёмно-зелёный", size: "OS", quantity: 1 },
+  { slug: "godderob-beanies", tone: "чёрный", size: "OS", quantity: 1 }
 ];
 
 function applyTemporaryManualStock(feed) {
