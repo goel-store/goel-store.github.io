@@ -128,6 +128,7 @@ DROP_PATTERNS = [
     r'\n\s*<meta property="og:[^"]+"[^>]*>',
     r'\n\s*<meta name="twitter:[^"]+"[^>]*>',
     r'\n\s*<title[^>]*>.*?</title>',
+    r'\n\s*<link rel="preload" as="image"[^>]*data-hero-preload[^>]*>',
 ]
 
 ITEM_PATTERN = re.compile(r'name:\s*"([^"]+)"\s*,\s*\n\s*slug:\s*"([^"]+)"')
@@ -188,6 +189,7 @@ def build_page(html: str, page: dict) -> str:
         '  <title>{title} | GO’EL</title>\n'
         '  <script>window.__brandSharePage = "{flag}";</script>'
     ).format(**page)
+    html = html.replace('<section id="home" class="view on">', '<section id="home" class="view">', 1)
     return html.replace("<head>", "<head>\n  " + meta, 1)
 
 

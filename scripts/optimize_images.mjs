@@ -117,6 +117,19 @@ async function processImage(brand, file, usage, stats) {
   stats.brands.set(brand, brandStats);
 }
 
+async function buildSharedAssets() {
+  const source = path.join(IMG_DIR, "godderob", "bog-est-lubov-milk-group-02.jpg");
+  const outDir = path.join(OPT_DIR, "_shared");
+  fs.mkdirSync(outDir, { recursive: true });
+  const buffer = await sharp(source)
+    .resize({ width: 96 })
+    .modulate({ saturation: 0.72 })
+    .blur(2)
+    .webp({ quality: 55, effort: 6 })
+    .toBuffer();
+  fs.writeFileSync(path.join(outDir, "background-blur.webp"), buffer);
+}
+
 async function runPool(tasks) {
   let next = 0;
   const workers = Array.from({ length: CONCURRENCY }, async () => {
@@ -162,6 +175,7 @@ async function main() {
   }
   fs.rmSync(OPT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OPT_DIR, { recursive: true });
+  await buildSharedAssets();
   const stats = { files: 0, outputs: 0, originals: 0, optimized: 0, brands: new Map() };
   const tasks = [];
   for (const entry of fs.readdirSync(IMG_DIR, { withFileTypes: true })) {
