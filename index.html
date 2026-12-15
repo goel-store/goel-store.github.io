@@ -11,7 +11,7 @@
     (function () {
       var path = location.pathname.replace(/^\/+|\/+$/g, "");
       var route = (path || location.search || location.hash || "").replace(/^[?#]+/, "");
-      if (route && /^(sote|godderob|art|amenshop|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
+      if (route && /^(sote|godderob|art|amenshop|russianorthodox|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
         document.documentElement.classList.add("route-booting");
       }
     })();
@@ -19,6 +19,7 @@
   <meta name="description" content="Христианские бренды одежды в одной витрине. Выберите вещь и отправьте заявку на заказ онлайн.">
   <link rel="canonical" href="https://goel-store.github.io/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/opt/godderob/hero/shepherd-emerald-01-1080.webp" fetchpriority="high" data-hero-preload>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GO’EL">
   <meta property="og:url" content="https://goel-store.github.io/">
@@ -61,8 +62,7 @@
     body::before {
       z-index: -2;
       inset: -24px;
-      background: url("img/godderob/bog-est-lubov-milk-group-02.jpg") center 38% / cover no-repeat;
-      filter: blur(22px) saturate(0.72);
+      background: url("img/opt/_shared/background-blur.webp") center 38% / cover no-repeat;
       opacity: 0.68;
       transform: scale(1.04);
     }
@@ -239,7 +239,6 @@
     @media (max-width: 640px) {
       body::before {
         background-position: 58% center;
-        filter: blur(18px) saturate(0.68);
         opacity: 0.6;
       }
       body::after { background: rgba(246, 243, 238, 0.62); }
@@ -966,7 +965,7 @@
       background-color: #2a211d;
       overscroll-behavior-y: none;
     }
-    body::before { filter: blur(28px) saturate(.55); opacity: .22; }
+    body::before { opacity: .22; }
     body::after { background: linear-gradient(180deg, rgba(42, 33, 29, .74), rgba(42, 33, 29, .94)); }
     .wrap {
       --wrap-gutter: clamp(16px, 3.5vw, 56px);
@@ -1052,11 +1051,9 @@
       transform: translateY(-50%);
       border: 1px solid rgba(255, 255, 255, .2);
       border-radius: 24px;
-      background: rgba(20, 18, 17, .34);
+      background: rgba(20, 18, 17, .46);
       box-shadow: 0 28px 80px rgba(0, 0, 0, .22);
       color: #fffaf4;
-      -webkit-backdrop-filter: blur(10px) saturate(1.12);
-      backdrop-filter: blur(10px) saturate(1.12);
     }
     #home .hero-kicker {
       margin: 0 0 18px;
@@ -1128,10 +1125,7 @@
       object-fit: cover;
       object-position: var(--hero-focus, 62% 40%);
       filter: saturate(.96) contrast(1.02) brightness(.97);
-      transform: scale(1.01);
-      transition: transform 10s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
-    #home .hero-slide.is-active img { transform: scale(1.045); }
     /* Large screens: keep the crop higher in the frame */
     @media (min-width: 701px) {
       #home .hero-slide img {
@@ -1198,9 +1192,7 @@
         padding: 26px 24px 28px;
         transform: none;
         border-radius: 20px;
-        background: rgba(20, 18, 17, .32);
-        -webkit-backdrop-filter: blur(10px) saturate(1.1);
-        backdrop-filter: blur(10px) saturate(1.1);
+        background: rgba(20, 18, 17, .46);
       }
       #home .hero-copy h1 { font-size: clamp(46px, 11vw, 64px); }
       #home .hero-copy .verse { margin-top: 18px; font-size: 14px; }
@@ -1560,25 +1552,25 @@
           <a class="hero-cta track-order-cta" href="tracking.html"><span data-i18n="trackOrder">Отследить заказ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
         <div class="hero-slide is-active" data-hero-slide aria-hidden="false" style="--hero-focus: 70% 38%; --hero-focus-desktop: 70% 66%; --hero-focus-mobile: 58% 42%;">
-          <img src="img/opt/godderob/hero/shepherd-emerald-01-1080.webp" alt="" fetchpriority="high">
+          <img data-src="img/opt/godderob/hero/shepherd-emerald-01-1080.webp" alt="" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-slide" data-hero-slide aria-hidden="true" style="--hero-focus: 58% 40%; --hero-focus-desktop: 58% 68%; --hero-focus-mobile: 50% 46%;">
-          <img src="img/opt/art/hero/women-strength-black-white-03-1500.webp" srcset="img/opt/art/hero/women-strength-black-white-03-1080.webp 1080w, img/opt/art/hero/women-strength-black-white-03-1500.webp 1500w" sizes="100vw" alt="" loading="lazy">
+          <img data-src="img/opt/art/hero/women-strength-black-white-03-1500.webp" data-srcset="img/opt/art/hero/women-strength-black-white-03-1080.webp 1080w, img/opt/art/hero/women-strength-black-white-03-1500.webp 1500w" sizes="100vw" alt="" decoding="async">
         </div>
         <div class="hero-slide" data-hero-slide aria-hidden="true" style="--hero-focus: 54% 36%; --hero-focus-desktop: 54% 64%; --hero-focus-mobile: 50% 48%;">
-          <img src="img/opt/godderob/hero/longgrafitti-01-1500.webp" srcset="img/opt/godderob/hero/longgrafitti-01-1080.webp 1080w, img/opt/godderob/hero/longgrafitti-01-1500.webp 1500w" sizes="100vw" alt="" loading="lazy">
+          <img data-src="img/opt/godderob/hero/longgrafitti-01-1500.webp" data-srcset="img/opt/godderob/hero/longgrafitti-01-1080.webp 1080w, img/opt/godderob/hero/longgrafitti-01-1500.webp 1500w" sizes="100vw" alt="" decoding="async">
         </div>
         <div class="hero-slide" data-hero-slide aria-hidden="true" style="--hero-focus: 60% 30%; --hero-focus-desktop: 60% 60%; --hero-focus-mobile: 52% 38%;">
-          <img src="img/opt/art/hero/classic-victory-grey-yellow-03-1500.webp" srcset="img/opt/art/hero/classic-victory-grey-yellow-03-1080.webp 1080w, img/opt/art/hero/classic-victory-grey-yellow-03-1500.webp 1500w" sizes="100vw" alt="" loading="lazy">
+          <img data-src="img/opt/art/hero/classic-victory-grey-yellow-03-1500.webp" data-srcset="img/opt/art/hero/classic-victory-grey-yellow-03-1080.webp 1080w, img/opt/art/hero/classic-victory-grey-yellow-03-1500.webp 1500w" sizes="100vw" alt="" decoding="async">
         </div>
         <div class="hero-slide" data-hero-slide aria-hidden="true" style="--hero-focus: 40% 40%; --hero-focus-desktop: 40% 68%; --hero-focus-mobile: 42% 48%;">
-          <img src="img/opt/godderob/hero/love-like-jesus-01-1080.webp" alt="" loading="lazy">
+          <img data-src="img/opt/godderob/hero/love-like-jesus-01-1080.webp" alt="" decoding="async">
         </div>
         <div class="hero-slide" data-hero-slide aria-hidden="true" style="--hero-focus: 58% 70%; --hero-focus-desktop: 58% 70%; --hero-focus-mobile: 60% 60%;">
-          <img src="img/opt/sote/hero/jesus-01-1500.webp" srcset="img/opt/sote/hero/jesus-01-1080.webp 1080w, img/opt/sote/hero/jesus-01-1500.webp 1500w" sizes="100vw" alt="" loading="lazy">
+          <img data-src="img/opt/sote/hero/jesus-01-1500.webp" data-srcset="img/opt/sote/hero/jesus-01-1080.webp 1080w, img/opt/sote/hero/jesus-01-1500.webp 1500w" sizes="100vw" alt="" decoding="async">
         </div>
         <div class="hero-slide" data-hero-slide aria-hidden="true" style="--hero-focus: 52% 22%; --hero-focus-desktop: 52% 22%; --hero-focus-mobile: 55% 30%;">
-          <img src="img/opt/russianorthodox/hero/tee-god-bless-03-1500.webp" srcset="img/opt/russianorthodox/hero/tee-god-bless-03-1080.webp 1080w, img/opt/russianorthodox/hero/tee-god-bless-03-1500.webp 1500w" sizes="100vw" alt="" loading="lazy">
+          <img data-src="img/opt/russianorthodox/hero/tee-god-bless-03-1500.webp" data-srcset="img/opt/russianorthodox/hero/tee-god-bless-03-1080.webp 1080w, img/opt/russianorthodox/hero/tee-god-bless-03-1500.webp 1500w" sizes="100vw" alt="" decoding="async">
         </div>
         <div class="hero-controls" aria-hidden="true">
           <div class="hero-dots">
@@ -1608,12 +1600,12 @@
       <div data-country-group="Беларусь">
         <h2 data-i18n="belarus">Беларусь</h2>
         <a class="brand" href="/godderob/" data-brand="godderob">
-          <img class="swatch" src="img/opt/godderob/avatar/avatar-192.webp" alt="" width="64" height="64">
+          <img class="swatch" src="img/opt/godderob/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <span><b>Godderob</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
         <a class="brand" href="/sote/" data-brand="sote">
-          <img class="swatch" src="img/opt/sote/avatar/avatar-192.webp" alt="" width="64" height="64">
+          <img class="swatch" src="img/opt/sote/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <span><b>Sote_m</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
@@ -1621,17 +1613,17 @@
       <div data-country-group="Россия">
         <h2 data-i18n="russia">Россия</h2>
         <a class="brand" href="/art/" data-brand="art">
-          <img class="swatch" src="img/opt/art/avatar/avatar-192.webp" alt="" width="64" height="64">
+          <img class="swatch" src="img/opt/art/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <span><b>Jesus Saves</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
         <a class="brand" href="/amenshop/" data-brand="amenshop">
-          <img class="swatch" src="img/opt/amenshop/avatar/avatar-192.webp" alt="" width="64" height="64">
+          <img class="swatch" src="img/opt/amenshop/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <span><b>AMENSHOP</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
         <a class="brand" href="/russianorthodox/" data-brand="russianorthodox">
-          <img class="swatch" src="img/opt/russianorthodox/avatar/avatar-192.webp" alt="" width="64" height="64">
+          <img class="swatch" src="img/opt/russianorthodox/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <span><b>4:13</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
@@ -3408,12 +3400,39 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     if (heroCarousel) {
       const heroSlides = Array.from(heroCarousel.querySelectorAll("[data-hero-slide]"));
       const heroDots = Array.from(heroCarousel.querySelectorAll("[data-hero-dot]"));
+      const loadedHeroSlides = new Set();
       let activeHeroSlide = 0;
       let heroAutoplayTimer = null;
+      let heroPreloadTimer = 0;
       let heroInViewport = true;
+
+      function ensureHeroSlideLoaded(index) {
+        const slideIndex = (index + heroSlides.length) % heroSlides.length;
+        if (loadedHeroSlides.has(slideIndex)) return;
+        const img = heroSlides[slideIndex]?.querySelector("img");
+        if (!img || !img.dataset.src) return;
+        loadedHeroSlides.add(slideIndex);
+        if (img.dataset.srcset) {
+          img.sizes = "100vw";
+          img.srcset = img.dataset.srcset;
+        }
+        img.src = img.dataset.src;
+      }
+
+      function scheduleHeroPreload() {
+        window.clearTimeout(heroPreloadTimer);
+        heroPreloadTimer = 0;
+        if (scrollMotionPreference.matches || !home.classList.contains("on")) return;
+        heroPreloadTimer = window.setTimeout(() => {
+          heroPreloadTimer = 0;
+          if (document.visibilityState !== "visible" || !home.classList.contains("on") || !heroInViewport) return;
+          ensureHeroSlideLoaded(activeHeroSlide + 1);
+        }, 1800);
+      }
 
       function showHeroSlide(index) {
         activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
+        if (home.classList.contains("on")) ensureHeroSlideLoaded(activeHeroSlide);
         heroSlides.forEach((slide, slideIndex) => {
           const isActive = slideIndex === activeHeroSlide;
           slide.classList.toggle("is-active", isActive);
@@ -3422,14 +3441,17 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         heroDots.forEach((dot, dotIndex) => {
           dot.classList.toggle("is-active", dotIndex === activeHeroSlide);
         });
+        scheduleHeroPreload();
       }
 
       function syncHeroAutoplay() {
         window.clearInterval(heroAutoplayTimer);
         heroAutoplayTimer = null;
-        if (heroSlides.length < 2 || scrollMotionPreference.matches || document.visibilityState !== "visible" ||
-          !home.classList.contains("on") || !heroInViewport) return;
+        if (document.visibilityState !== "visible" || !home.classList.contains("on")) return;
+        ensureHeroSlideLoaded(activeHeroSlide);
+        if (heroSlides.length < 2 || scrollMotionPreference.matches || !heroInViewport) return;
         heroAutoplayTimer = window.setInterval(() => showHeroSlide(activeHeroSlide + 1), 6000);
+        scheduleHeroPreload();
       }
 
       document.addEventListener("visibilitychange", syncHeroAutoplay);
@@ -3476,7 +3498,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         }
         scrollRevealObserver.observe(element);
       });
-      scheduleScrollRevealCheck();
     }
     function resetScrollBlocks(root = stage) {
       root.querySelectorAll(".scroll-reveal").forEach((element) => {
@@ -3486,27 +3507,11 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         element.style.removeProperty("--reveal-delay");
       });
     }
-    let scrollRevealCheckPending = false;
-    function scheduleScrollRevealCheck() {
-      if (scrollRevealCheckPending) return;
-      scrollRevealCheckPending = true;
-      window.requestAnimationFrame(() => {
-        scrollRevealCheckPending = false;
-        if (!document.body.classList.contains("motion-ready")) return;
-        document.querySelectorAll(".scroll-reveal:not(.is-visible)").forEach((element) => {
-          const rect = element.getBoundingClientRect();
-          if (rect.bottom > 0 && rect.top < window.innerHeight) element.classList.add("is-visible");
-        });
-      });
-    }
     function enableScrollMotionWhenVisible() {
       if (!scrollRevealObserver || document.visibilityState !== "visible") return;
       document.body.classList.add("motion-ready");
-      scheduleScrollRevealCheck();
     }
     document.addEventListener("visibilitychange", enableScrollMotionWhenVisible);
-    window.addEventListener("scroll", scheduleScrollRevealCheck, { passive: true });
-    window.addEventListener("resize", scheduleScrollRevealCheck, { passive: true });
     enableScrollMotionWhenVisible();
     observeScrollBlocks(stage);
     const menuBtn = document.getElementById("site-menu-btn");
