@@ -1,4 +1,5 @@
 import { maxStockAgeMs, readFreshStock, syncGodderobStock } from "./stock-sync.js";
+import { readFxRates } from "./fx-rates.js";
 
 const jsonHeaders = {
   "Content-Type": "application/json; charset=utf-8",
@@ -363,6 +364,17 @@ export default {
       } catch (error) {
         console.error("Could not read current stock feed", error);
         return jsonResponse({ error: "stock_unavailable" }, 503, corsHeaders);
+      }
+    }
+    if (url.pathname === "/fx") {
+      if (request.method !== "GET") return jsonResponse({ error: "Method not allowed" }, 405, corsHeaders);
+      if (!corsHeaders["Access-Control-Allow-Origin"]) return jsonResponse({ error: "Origin not allowed" }, 403, {});
+      try {
+        const { schemaVersion, rates, updatedAt } = await readFxRates(env);
+        return jsonResponse({ schemaVersion, rates, updatedAt }, 200, { ...corsHeaders, "Cache-Control": "public, max-age=300" });
+      } catch (error) {
+        console.error("Could not load FX rates", error);
+        return jsonResponse({ error: "fx_unavailable" }, 503, corsHeaders);
       }
     }
     if (url.pathname === "/track") {
