@@ -2074,7 +2074,9 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
 
     // Display FX: USD value of 1 unit. Defaults until /fx loads live rates. Checkout is a request, not payment.
     const FX_API_URL = "https://goel-order-api.o-el.workers.dev/fx";
-    const CURRENCY_RATES = { USD: 1, EUR: 1.08, BYN: 0.307, RUB: 0.011, UAH: 0.024 };
+    const FX_STORAGE_KEY = "goel-fx-rates";
+    const FX_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+    const CURRENCY_RATES = { USD: 1, EUR: 1.0764, BYN: 0.3291, RUB: 0.01206, UAH: 0.02202 };
     const CURRENCY_LABELS = { BYN: "BYN", RUB: "RUB", UAH: "UAH", EUR: "EUR", USD: "USD" };
     const CURRENCY_CODES = Object.keys(CURRENCY_RATES);
     let currentCurrency = "BYN";
@@ -3610,22 +3612,37 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       }
     }
 
+    function applyFxRates(rates) {
+      if (!rates || typeof rates !== "object") return false;
+      const next = {};
+      for (const code of CURRENCY_CODES) {
+        const value = Number(rates[code]);
+        if (!Number.isFinite(value) || value <= 0) return false;
+        next[code] = value;
+      }
+      for (const code of CURRENCY_CODES) CURRENCY_RATES[code] = next[code];
+      fxRatesLoaded = true;
+      return true;
+    }
+
     async function loadFxRates() {
+      let cached = null;
+      try {
+        cached = JSON.parse(localStorage.getItem(FX_STORAGE_KEY) || "null");
+      } catch (error) {}
+      if (cached && applyFxRates(cached.rates) && Date.now() - Number(cached.fetchedAt || 0) < FX_CACHE_TTL_MS) return;
       try {
         const response = await fetch(FX_API_URL, { cache: "no-store" });
         if (!response.ok) throw new Error(`FX feed returned ${response.status}`);
         const feed = await response.json();
-        if (feed.schemaVersion !== 1 || !feed.rates || typeof feed.rates !== "object") {
+        if (feed.schemaVersion !== 1 || !applyFxRates(feed.rates)) {
           throw new Error("Unsupported FX feed format");
         }
-        for (const code of CURRENCY_CODES) {
-          const value = Number(feed.rates[code]);
-          if (!Number.isFinite(value) || value <= 0) throw new Error(`Invalid FX rate for ${code}`);
-          CURRENCY_RATES[code] = value;
-        }
-        fxRatesLoaded = true;
+        try {
+          localStorage.setItem(FX_STORAGE_KEY, JSON.stringify({ rates: { ...CURRENCY_RATES }, fetchedAt: Date.now() }));
+        } catch (error) {}
       } catch (error) {
-        console.warn("Could not load live FX rates; using defaults.", error);
+        console.warn("Could not load live FX rates; using saved rates.", error);
       }
     }
 
