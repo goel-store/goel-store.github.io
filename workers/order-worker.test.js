@@ -113,6 +113,30 @@ test("allows only the existing and branded Pages origins for CORS", async () => 
   assert.equal(rejected.headers.get("Access-Control-Allow-Origin"), null);
 });
 
+test("revalidates the stock feed with ETag and allows short shared caching", async () => {
+  const stockFeed = { schemaVersion: 2, managedVariants: [], availableSizes: {}, maxOrderable: {} };
+  const { env } = createFixture({ stockFeed });
+  const requestFor = (headers = {}) => new Request("https://goel-order-api.o-el.workers.dev/stock", {
+    headers: { Origin: "https://goel-store.github.io", ...headers }
+  });
+
+  const first = await worker.fetch(requestFor(), env);
+  assert.equal(first.status, 200);
+  assert.equal(first.headers.get("Cache-Control"), "public, max-age=60");
+  const etag = first.headers.get("ETag");
+  assert.match(etag, /^"[0-9a-f]{16}"$/);
+
+  const revalidated = await worker.fetch(requestFor({ "If-None-Match": etag }), env);
+  assert.equal(revalidated.status, 304);
+  assert.equal(await revalidated.text(), "");
+  assert.equal(revalidated.headers.get("ETag"), etag);
+  assert.equal(revalidated.headers.get("Cache-Control"), "public, max-age=60");
+
+  const changed = await worker.fetch(requestFor({ "If-None-Match": '"0000000000000000"' }), env);
+  assert.equal(changed.status, 200);
+  assert.equal(changed.headers.get("ETag"), etag);
+});
+
 test("returns recently restocked variants with the current availability feed", async () => {
   const stockFeed = { schemaVersion: 2, managedVariants: [], availableSizes: {}, maxOrderable: {} };
   const { env, state } = createFixture({ stockFeed });

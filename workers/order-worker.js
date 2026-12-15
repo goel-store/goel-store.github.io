@@ -75,6 +75,17 @@ async function fingerprintOrder(order) {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function etagForText(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  const bytes = new Uint8Array(digest).slice(0, 8);
+  return `"${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}"`;
+}
+
+function matchesEtag(header, etag) {
+  if (!header) return false;
+  return header.split(",").map((value) => value.trim()).includes(etag);
+}
+
 async function verifyTurnstile(request, token, idempotencyKey, env) {
   const form = new URLSearchParams({
     secret: env.TURNSTILE_SECRET_KEY,
@@ -360,7 +371,24 @@ export default {
       if (!corsHeaders["Access-Control-Allow-Origin"]) return jsonResponse({ error: "Origin not allowed" }, 403, {});
       try {
         const { feed, lastSuccessAt, recentlyRestocked, everRestocked } = await readFreshStock(env);
-        return jsonResponse({ ...feed, recentlyRestocked, everRestocked, lastSyncedAt: lastSuccessAt, staleAfterSeconds: maxStockAgeMs / 1000 }, 200, corsHeaders);
+        const body = JSON.stringify({
+          ...feed,
+          recentlyRestocked,
+          everRestocked,
+          lastSyncedAt: lastSuccessAt,
+          staleAfterSeconds: maxStockAgeMs / 1000
+        });
+        const etag = await etagForText(body);
+        const headers = {
+          "Content-Type": "application/json; charset=utf-8",
+          ...corsHeaders,
+          "Cache-Control": "public, max-age=60",
+          ETag: etag
+        };
+        if (matchesEtag(request.headers.get("If-None-Match"), etag)) {
+          return new Response(null, { status: 304, headers });
+        }
+        return new Response(body, { status: 200, headers });
       } catch (error) {
         console.error("Could not read current stock feed", error);
         return jsonResponse({ error: "stock_unavailable" }, 503, corsHeaders);
