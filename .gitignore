@@ -8,3 +8,7 @@
 /cart/
 /russianorthodox/
 /node_modules/
+/assets/
+/robots.txt
+/sitemap.xml
+__pycache__/

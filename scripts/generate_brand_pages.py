@@ -13,6 +13,7 @@ Each copy gets <base href="/"> so relative assets keep loading from the root.
 
 from pathlib import Path
 import re
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://goel-store.github.io"
@@ -199,6 +200,32 @@ def write_page(route: str, page: dict, html: str) -> None:
     (target_dir / "index.html").write_text(build_page(html, page), encoding="utf-8")
 
 
+def write_crawl_files(source: str) -> int:
+    paths = ["/"]
+    for slug in BRANDS:
+        paths.append(f"/{slug}/")
+        for product in extract_products(source, slug):
+            if product["image"]:
+                paths.append(f"/{slug}/{product['slug']}/")
+    paths.append("/catalog/")
+    paths.extend(f"/catalog/{category}/" for category in CATEGORY_PAGES)
+    paths.extend(f"/{route}/" for route in SIMPLE_PAGES if route in {"belarus", "russia"})
+    paths.extend(["/delivery.html", "/privacy.html"])
+    urls = list(dict.fromkeys(f"{SITE}{path}" for path in paths))
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        *(f"  <url><loc>{escape(url)}</loc></url>" for url in urls),
+        "</urlset>",
+    ]
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(urls)
+
+
 def main() -> None:
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     for slug, brand in BRANDS.items():
@@ -249,7 +276,8 @@ def main() -> None:
         }
         write_page(route, page, source)
 
-    print(f"catalog, {len(CATEGORY_PAGES)} categories, countries, cart")
+    sitemap_urls = write_crawl_files(source)
+    print(f"catalog, {len(CATEGORY_PAGES)} categories, countries, cart, sitemap ({sitemap_urls} URLs)")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,13 @@
       var route = (path || location.search || location.hash || "").replace(/^[?#]+/, "");
       if (route && /^(sote|godderob|art|amenshop|russianorthodox|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
         document.documentElement.classList.add("route-booting");
+      } else if (!path || path === "index.html") {
+        var hasCachedStock = false;
+        try {
+          var cached = JSON.parse(localStorage.getItem("goel-stock-feed") || "null");
+          hasCachedStock = Boolean(cached && cached.feed && Array.isArray(cached.feed.managedVariants));
+        } catch (error) {}
+        if (!hasCachedStock) document.documentElement.classList.add("stock-booting");
       }
     })();
   </script>
@@ -31,6 +38,9 @@
   <title data-i18n="pageTitle">GO'EL — христианские бренды одежды</title>
   <style>
     html.route-booting .view { visibility: hidden; }
+    html.route-booting .site-footer { display: none; }
+    html.stock-booting #home > :not(.hero) { visibility: hidden; }
+    html.stock-booting .site-footer { visibility: hidden; }
     :root {
       --bg: #f6f3ee;
       --paper: #fffcf8;
@@ -63,7 +73,7 @@
     body::before {
       z-index: -2;
       inset: -24px;
-      background: url("img/opt/_shared/background-blur.webp") center 38% / cover no-repeat;
+      background: url("/img/opt/_shared/background-blur.webp") center 38% / cover no-repeat;
       opacity: 0.68;
       transform: scale(1.04);
     }
@@ -5319,6 +5329,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     closeUnlistedGodderobStock();
     const cachedStockFeed = readCachedStockFeed();
     const cachedFxRates = readCachedFxRates();
+    if (cachedStockFeed) document.documentElement.classList.remove("stock-booting");
     renderCartContents();
     try { history.scrollRestoration = "manual"; } catch (error) {}
     if (hydrateViewStateFromSession()) syncFiltersFromRoute = false;
@@ -5329,6 +5340,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       const stockChanged = stockFeedSignatureValue !== renderedStockSignature;
       const fxChanged = fxRatesSignature() !== renderedFxSignature;
       if (stockChanged || fxChanged) refreshAfterFeedUpdate(stockChanged, fxChanged);
+      document.documentElement.classList.remove("stock-booting");
       syncFiltersFromRoute = true;
       finishScrollRestore();
     });

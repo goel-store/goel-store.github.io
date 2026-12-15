@@ -2,9 +2,11 @@
   "name": "goel-site-work",
   "private": true,
   "scripts": {
+    "build-assets": "node scripts/extract_assets.mjs",
     "optimize-images": "node scripts/optimize_images.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "sharp": "^0.35.6"
   }
 }
