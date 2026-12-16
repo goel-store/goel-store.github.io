@@ -16,52 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://goel-store.github.io/img/goel-share-card.png">
   <title>Оплата и доставка — GO’EL</title>
-  <style>
-    :root { color-scheme: dark; --bg: #2a211d; --paper: #392e28; --ink: #f4e9dc; --muted: #c8b6a6; --line: #58453a; --accent: #e7a47c; }
-    * { box-sizing: border-box; }
-    html { min-width: 320px; min-height: 100%; background: #2a211d; scrollbar-gutter: stable; }
-    body { margin: 0; min-height: 100%; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink); background: #2a211d; font-family: "Avenir Next", "Helvetica Neue", sans-serif; line-height: 1.6; }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    .wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
-    main { flex: 1 0 auto; }
-    .site-header { --header-gutter: clamp(16px, 3.5vw, 56px); width: 100%; height: 64px; margin: 0; padding: 0 var(--header-gutter); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid rgba(244,233,220,.12); background: #2a211d; box-sizing: border-box; }
-    .wordmark { display: inline-flex; align-items: center; color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: .09em; line-height: 1; text-decoration: none; }
-    .header-actions { display: flex; align-items: center; gap: 18px; }
-    .back-link { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 14px; text-decoration: none; transition: color .2s ease, transform .2s ease; }
-    .back-link:hover { color: var(--accent); transform: translateX(-3px); }
-    .language { border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
-    main.wrap { padding: 42px 0 58px; }
-    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.2; }
-    h1 { margin: 0 0 12px; font-size: clamp(34px, 7vw, 48px); }
-    .intro { margin: 0 0 30px; color: var(--muted); }
-    article { padding: clamp(20px, 5vw, 34px); border: 1px solid rgba(244,233,220,.12); border-radius: 20px; background: rgba(57,46,40,.7); }
-    section + section { margin-top: 25px; }
-    h2 { margin: 0 0 8px; font-size: 23px; }
-    section p { margin: 0; color: var(--muted); }
-    .contact { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
-
-    .site-footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(244,233,220,.12); color: var(--muted); font-size: 13px; }
-    .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; }
-    .site-footer .footer-main { display: grid; gap: 10px; min-width: 0; }
-    .site-footer .footer-brand { color: var(--ink); font-weight: 650; letter-spacing: .06em; }
-    .site-footer .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; line-height: 1.45; }
-    .site-footer .footer-links a { color: var(--accent); text-decoration: none; }
-    .site-footer .footer-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .site-footer .footer-social {
-      display: flex;
-      align-items: center;
-      flex: 0 0 auto;
-      gap: 2px;
-    }
-    .site-footer .footer-social a {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 8px; color: var(--muted); text-decoration: none;
-    }
-    .site-footer .footer-social a:hover { color: var(--accent); }
-    .site-footer .footer-social svg { display: block; width: 17px; height: 17px; }
-    @media (max-width: 560px) { .wrap { width: min(100% - 28px, 760px); } .site-header { --header-gutter: 14px; height: 56px; } .wordmark { font-size: 19px; } .header-actions { gap: 12px; } main { padding-top: 30px; } article { border-radius: 16px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-  </style>
+  <link rel="stylesheet" href="assets/delivery.28129d56ac.css">
 </head>
 <body>
   <header class="site-header">
@@ -104,45 +59,6 @@
       </nav>
     </div>
   </footer>
-  <script>
-    const copy = {
-      ru: {
-        pageTitle: "Оплата и доставка — GO’EL", description: "Как подтвердить заказ GO’EL, согласовать оплату и доставку.", back: "На главную", title: "Оплата и доставка", intro: "Заявка на сайте не является оплатой. Мы подтвердим детали и итоговую сумму до перевода.", confirmationTitle: "Подтверждение заказа", confirmationBody: "После получения заявки мы свяжемся с вами, проверим наличие и подтвердим товар, размер и итоговую сумму.", paymentTitle: "Оплата", paymentBody: "Оплата — банковским переводом. После подтверждения заказа мы отправим в чате реквизиты, сумму и назначение платежа. Переводите деньги после того, как мы подтвердим заказ и сумму.", deliveryTitle: "Доставка", deliveryBody: "Доставка — наложенным платежом. Службу доставки, сроки и стоимость уточняем при подтверждении заказа.", returnsTitle: "Обмен и возврат", returnsBody: "Условия обмена и возврата уточняются отдельно для каждого заказа. Напишите нам в Telegram до оплаты, если хотите узнать подробности.", contactTitle: "Остались вопросы?", contactLink: "Уточнить заказ в Telegram ↗", privacyLink: "Политика обработки данных", deliveryPayment: "Оплата и доставка", trackOrder: "Отследить заказ", footerNavigation: "Информация", socialNetworks: "Социальные сети", languageLabel: "Язык"
-      },
-      be: {
-        pageTitle: "Аплата і дастаўка — GO’EL", description: "Як пацвердзіць замову GO’EL, узгадніць аплату і дастаўку.", back: "На галоўную", title: "Аплата і дастаўка", intro: "Заяўка на сайце не з'яўляецца аплатай. Мы пацвердзім дэталі і выніковую суму да пераводу.", confirmationTitle: "Пацвярджэнне замовы", confirmationBody: "Пасля атрымання заяўкі мы звяжамся з вамі, праверым наяўнасць і пацвердзім тавар, памер і выніковую суму.", paymentTitle: "Аплата", paymentBody: "Аплата — банкаўскім пераводам. Пасля пацвярджэння замовы мы дашлём у чаце рэквізіты, суму і прызначэнне плацяжу. Пераводзьце грошы пасля таго, як мы пацвердзім замову і суму.", deliveryTitle: "Дастаўка", deliveryBody: "Дастаўка — накладзеным плацяжом. Службу дастаўкі, тэрміны і кошт удакладняем пры пацвярджэнні замовы.", returnsTitle: "Абмен і вяртанне", returnsBody: "Умовы абмену і вяртання ўдакладняюцца асобна для кожнай замовы. Напішыце нам у Telegram да аплаты, калі хочаце даведацца падрабязнасці.", contactTitle: "Засталіся пытанні?", contactLink: "Удакладніць замову ў Telegram ↗", privacyLink: "Палітыка апрацоўкі даных", deliveryPayment: "Аплата і дастаўка", trackOrder: "Адсачыць замову", footerNavigation: "Інфармацыя", socialNetworks: "Сацыяльныя сеткі", languageLabel: "Мова"
-      },
-      uk: {
-        pageTitle: "Оплата й доставка — GO’EL", description: "Як підтвердити замовлення GO’EL, узгодити оплату й доставку.", back: "На головну", title: "Оплата й доставка", intro: "Заявка на сайті не є оплатою. Ми підтвердимо деталі та підсумкову суму до переказу.", confirmationTitle: "Підтвердження замовлення", confirmationBody: "Після отримання заявки ми зв’яжемося з вами, перевіримо наявність і підтвердимо товар, розмір та підсумкову суму.", paymentTitle: "Оплата", paymentBody: "Оплата — банківським переказом. Після підтвердження замовлення ми надішлемо в чат реквізити, суму та призначення платежу. Переказуйте кошти після того, як ми підтвердимо замовлення й суму.", deliveryTitle: "Доставка", deliveryBody: "Доставка — післяплатою. Службу доставки, строки й вартість уточнюємо під час підтвердження замовлення.", returnsTitle: "Обмін і повернення", returnsBody: "Умови обміну та повернення уточнюються окремо для кожного замовлення. Напишіть нам у Telegram до оплати, якщо хочете дізнатися подробиці.", contactTitle: "Залишилися запитання?", contactLink: "Уточнити замовлення в Telegram ↗", privacyLink: "Політика обробки даних", deliveryPayment: "Оплата й доставка", trackOrder: "Відстежити замовлення", footerNavigation: "Інформація", socialNetworks: "Соціальні мережі", languageLabel: "Мова"
-      },
-      en: {
-        pageTitle: "Payment & delivery — GO’EL", description: "How to confirm a GO’EL order and agree payment and delivery details.", back: "Home", title: "Payment & delivery", intro: "Submitting a request is not a payment. We confirm the details and final amount before you transfer funds.", confirmationTitle: "Order confirmation", confirmationBody: "After receiving your request, we will contact you, check availability, and confirm the item, size, and final amount.", paymentTitle: "Payment", paymentBody: "Payment is by bank transfer. After confirming your order, we will send the account details, amount, and payment description in chat. Please transfer funds only after we confirm the order and amount.", deliveryTitle: "Delivery", deliveryBody: "Delivery is cash on delivery. The carrier, timing, and shipping cost are confirmed when we confirm your order.", returnsTitle: "Exchanges & returns", returnsBody: "Exchange and return terms are confirmed separately for each order. Message us on Telegram before paying if you would like the details.", contactTitle: "Questions?", contactLink: "Ask us about your order on Telegram ↗", privacyLink: "Privacy notice", deliveryPayment: "Payment & delivery", trackOrder: "Track your order", footerNavigation: "Information", socialNetworks: "Social networks", languageLabel: "Language"
-      }
-    };
-    const languageSelect = document.getElementById("language-select");
-    let language = "ru";
-    try { const saved = localStorage.getItem("goel-language"); if (copy[saved]) language = saved; } catch (error) {}
-    function applyLanguage() {
-      const t = copy[language];
-      document.documentElement.lang = language;
-      document.title = t.pageTitle;
-      document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
-      document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.pageTitle);
-      document.querySelector('meta[property="og:description"]')?.setAttribute("content", t.description);
-      document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = t[element.dataset.i18n]; });
-      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
-        const key = element.getAttribute("data-i18n-aria");
-        if (t[key]) element.setAttribute("aria-label", t[key]);
-      });
-      languageSelect.setAttribute("aria-label", t.languageLabel);
-      languageSelect.value = language;
-    }
-    languageSelect.addEventListener("change", () => {
-      language = copy[languageSelect.value] ? languageSelect.value : "ru";
-      try { localStorage.setItem("goel-language", language); } catch (error) {}
-      applyLanguage();
-    });
-    applyLanguage();
-  </script>
+  <script src="assets/delivery.e2d14d4258.js"></script>
 </body>
 </html>
