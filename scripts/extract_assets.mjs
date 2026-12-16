@@ -52,6 +52,7 @@ async function main() {
   }
 
   let indexAssets = null;
+  const assetFiles = [];
   for (const pageName of ROOT_PAGES) {
     const file = path.join(ROOT, pageName);
     if (!fs.existsSync(file)) continue;
@@ -65,6 +66,7 @@ async function main() {
     if (!mainScript) throw new Error(`Missing inline script block: ${file}`);
     const prefix = pageName === "index.html" ? "app" : path.basename(pageName, ".html");
     const assets = await writeAssets(assetsDir, prefix, styleMatch[1], mainScript[1]);
+    assetFiles.push(assets.cssName, assets.jsName);
     if (pageName === "index.html") {
       if (!styleMatch[1].includes("/img/opt/_shared/background-blur.webp")) {
         throw new Error("CSS background image URL must stay root-absolute");
@@ -98,6 +100,29 @@ async function main() {
     if (!replacedScript) throw new Error(`Missing main inline script block: ${file}`);
     fs.writeFileSync(file, html);
   }
+  const swTemplateFile = path.join(SCRIPT_DIR, "sw.template.js");
+  if (!fs.existsSync(swTemplateFile)) throw new Error("Missing scripts/sw.template.js");
+  const swTemplate = fs.readFileSync(swTemplateFile, "utf8");
+  const precacheUrls = [
+    ...assetFiles.map((name) => `/assets/${name}`),
+    "/img/favicon.svg",
+    "/img/opt/_shared/background-blur.webp",
+    "/offline.html",
+  ].sort();
+  const swHash = crypto.createHash("sha256").update(swTemplate);
+  for (const url of precacheUrls) {
+    const file = path.join(ROOT, url.slice(1));
+    if (!fs.existsSync(file)) throw new Error(`Missing service worker precache file: ${url}`);
+    swHash.update(url);
+    swHash.update(fs.readFileSync(file));
+  }
+  const swVersion = swHash.digest("hex").slice(0, 10);
+  const swSource = swTemplate
+    .replaceAll("__SW_VERSION__", swVersion)
+    .replace("__SW_PRECACHE__", JSON.stringify(precacheUrls));
+  new vm.Script(swSource);
+  fs.writeFileSync(path.join(ROOT, "sw.js"), swSource);
+  console.log(`sw.js: version ${swVersion}, ${precacheUrls.length} precached files`);
   console.log(`Transformed ${ROOT_PAGES.length} root pages and ${generatedPages.length} generated pages under ${ROOT}`);
 }
 

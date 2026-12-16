@@ -9,6 +9,7 @@
 /russianorthodox/
 /node_modules/
 /assets/
+/sw.js
 /robots.txt
 /sitemap.xml
 __pycache__/

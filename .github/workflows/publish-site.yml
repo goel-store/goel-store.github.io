@@ -8,10 +8,12 @@ on:
       - "tracking.html"
       - "privacy.html"
       - "delivery.html"
+      - "offline.html"
       - "img/**"
       - "scripts/generate_brand_pages.py"
       - "scripts/extract_assets.mjs"
       - "scripts/prune_deploy_images.py"
+      - "scripts/sw.template.js"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/publish-site.yml"
@@ -41,18 +43,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin gh-pages
           git checkout -B gh-pages origin/gh-pages
-          git checkout main -- index.html tracking.html privacy.html delivery.html img .nojekyll
+          git checkout main -- index.html tracking.html privacy.html delivery.html offline.html img .nojekyll
           mkdir -p scripts
           git show main:scripts/generate_brand_pages.py > scripts/generate_brand_pages.py
           git show main:scripts/extract_assets.mjs > scripts/extract_assets.mjs
           git show main:scripts/prune_deploy_images.py > scripts/prune_deploy_images.py
+          git show main:scripts/sw.template.js > scripts/sw.template.js
           git show main:package.json > package.json
           git show main:package-lock.json > package-lock.json
           npm ci --no-audit --no-fund
           python3 scripts/generate_brand_pages.py
           python3 scripts/prune_deploy_images.py
           node scripts/extract_assets.mjs --root .
-          git add -A index.html tracking.html privacy.html delivery.html img assets .nojekyll robots.txt sitemap.xml
+          git add -A index.html tracking.html privacy.html delivery.html offline.html img assets .nojekyll robots.txt sitemap.xml
+          git add -f sw.js
           git add -f godderob sote art amenshop russianorthodox catalog belarus russia cart
           if git diff --cached --quiet; then
             echo "No gh-pages changes"
