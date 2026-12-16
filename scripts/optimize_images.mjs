@@ -22,10 +22,11 @@ const HERO_PHOTOS = new Set([
 ]);
 
 const SETS = {
-  card: { widths: [480, 720], quality: 78 },
-  product: { widths: [1500], quality: 80 },
-  hero: { widths: [1080, 1500], quality: 80 },
-  avatar: { widths: [192], quality: 82 },
+  card: { widths: [480, 720], quality: 78, format: "webp" },
+  product: { widths: [900, 1300, 1500], quality: 80, format: "webp" },
+  hero: { widths: [1080, 1500], quality: 80, format: "webp" },
+  avatar: { widths: [192], quality: 82, format: "webp" },
+  og: { widths: [1200], quality: 80, format: "jpeg" },
 };
 
 const libraryArgIndex = process.argv.indexOf("--library");
@@ -53,7 +54,9 @@ function collectPhotoUsage(html) {
     productPhotos.add(match[1]);
     cardPhotos.add(match[1]);
   }
-  return { productPhotos, cardPhotos };
+  const ogPhotos = new Set(cardPhotos);
+  for (const photo of HERO_PHOTOS) ogPhotos.add(`img/${photo}`);
+  return { productPhotos, cardPhotos, ogPhotos };
 }
 
 function relativePhoto(photo) {
@@ -70,7 +73,7 @@ function imageJobs(brand, file, meta, usage) {
   const addSet = (kind) => {
     const spec = SETS[kind];
     for (const width of spec.widths) {
-      jobs.push({ kind, width, actualWidth: Math.min(width, sourceWidth), quality: spec.quality });
+      jobs.push({ kind, width, actualWidth: Math.min(width, sourceWidth), quality: spec.quality, format: spec.format });
     }
   };
   if (/^avatar\.[a-z0-9]+$/i.test(file)) {
@@ -82,6 +85,7 @@ function imageJobs(brand, file, meta, usage) {
   if (isProduct) addSet("product");
   if (isCard) addSet("card");
   if (HERO_PHOTOS.has(rel)) addSet("hero");
+  if (usage.ogPhotos.has(srcRel)) addSet("og");
   return jobs;
 }
 
@@ -93,14 +97,14 @@ async function processImage(brand, file, usage, stats) {
   if (!jobs.length) return;
   let optimizedBytes = 0;
   for (const job of jobs) {
-    const outDir = path.join(OPT_DIR, brand, job.kind);
+    const outDir = job.kind === "og" ? path.join(OPT_DIR, "og", brand) : path.join(OPT_DIR, brand, job.kind);
     fs.mkdirSync(outDir, { recursive: true });
-    const outPath = path.join(outDir, `${stem}-${job.width}.webp`);
-    const buffer = await sharp(sourcePath)
-      .rotate()
-      .resize({ width: job.actualWidth, withoutEnlargement: true })
-      .webp({ quality: job.quality, effort: 6, smartSubsample: true })
-      .toBuffer();
+    const extension = job.format === "jpeg" ? "jpg" : "webp";
+    const outPath = path.join(outDir, `${stem}-${job.width}.${extension}`);
+    const pipeline = sharp(sourcePath).rotate().resize({ width: job.actualWidth, withoutEnlargement: true });
+    const buffer = job.format === "jpeg"
+      ? await pipeline.flatten({ background: "#ffffff" }).jpeg({ quality: job.quality, mozjpeg: true }).toBuffer()
+      : await pipeline.webp({ quality: job.quality, effort: 6, smartSubsample: true }).toBuffer();
     fs.writeFileSync(outPath, buffer);
     optimizedBytes += buffer.length;
   }

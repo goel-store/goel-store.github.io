@@ -12,6 +12,7 @@ const ROOT = rootArgIndex !== -1 && process.argv[rootArgIndex + 1]
   ? path.resolve(process.argv[rootArgIndex + 1])
   : path.resolve(SCRIPT_DIR, "..");
 const SKIP_DIRS = new Set([".git", ".github", ".opencode", "assets", "data", "docs", "img", "node_modules", "scripts", "tests", "workers"]);
+const ROOT_PAGES = ["index.html", "tracking.html", "delivery.html", "privacy.html"];
 
 function findIndexFiles(dir, results = [], depth = 0) {
   if (depth > 3) return results;
@@ -30,53 +31,74 @@ function hashOf(text) {
   return crypto.createHash("sha256").update(text).digest("hex").slice(0, 10);
 }
 
-async function main() {
-  const rootHtmlPath = path.join(ROOT, "index.html");
-  const rootHtml = fs.readFileSync(rootHtmlPath, "utf8");
-  const styleMatch = rootHtml.match(/<style>([\s\S]*?)<\/style>/);
-  if (!styleMatch) throw new Error("index.html has no inline <style> block");
-  const cssSource = styleMatch[1];
-  const scriptMatches = [...rootHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  const mainScript = scriptMatches.find((match) => match[1].length > 20000);
-  if (!mainScript) throw new Error("index.html has no main inline <script> block");
-  const jsSource = mainScript[1];
-
+async function writeAssets(assetsDir, prefix, cssSource, jsSource) {
   const cssMin = (await esbuild.transform(cssSource, { loader: "css", minify: true, charset: "utf8" })).code.trim();
   const jsMin = (await esbuild.transform(jsSource, { loader: "js", minify: true, charset: "utf8" })).code.trim();
   new vm.Script(jsMin);
-  if (!cssMin.includes("/img/opt/_shared/background-blur.webp")) {
-    throw new Error("CSS minification changed the background image URL");
-  }
+  const cssName = `${prefix}.${hashOf(cssMin)}.css`;
+  const jsName = `${prefix}.${hashOf(jsMin)}.js`;
+  fs.writeFileSync(path.join(assetsDir, cssName), cssMin);
+  fs.writeFileSync(path.join(assetsDir, jsName), jsMin);
+  console.log(`assets/${cssName}: ${(cssSource.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB`);
+  console.log(`assets/${jsName}: ${(jsSource.length / 1024).toFixed(1)} KB -> ${(jsMin.length / 1024).toFixed(1)} KB`);
+  return { cssName, jsName };
+}
 
-  const cssName = `app.${hashOf(cssMin)}.css`;
-  const jsName = `app.${hashOf(jsMin)}.js`;
+async function main() {
   const assetsDir = path.join(ROOT, "assets");
   fs.mkdirSync(assetsDir, { recursive: true });
   for (const name of fs.readdirSync(assetsDir)) {
-    if (/^app\.[0-9a-f]+\.(css|js)$/.test(name)) fs.rmSync(path.join(assetsDir, name));
+    if (/^[a-z0-9]+\.[0-9a-f]+\.(css|js)$/.test(name)) fs.rmSync(path.join(assetsDir, name));
   }
-  fs.writeFileSync(path.join(assetsDir, cssName), cssMin);
-  fs.writeFileSync(path.join(assetsDir, jsName), jsMin);
 
-  const styleBlockPattern = /<style>[\s\S]*?<\/style>/;
-  const pages = findIndexFiles(ROOT);
-  for (const file of pages) {
+  let indexAssets = null;
+  for (const pageName of ROOT_PAGES) {
+    const file = path.join(ROOT, pageName);
+    if (!fs.existsSync(file)) continue;
     let html = fs.readFileSync(file, "utf8");
-    if (!styleBlockPattern.test(html)) throw new Error(`Missing inline style block: ${file}`);
-    html = html.replace(styleBlockPattern, `<link rel="stylesheet" href="assets/${cssName}">\n  <link rel="preload" as="script" href="assets/${jsName}">`);
+    const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
+    if (!styleMatch) throw new Error(`Missing inline style block: ${file}`);
+    const scriptMatches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    const mainScript = pageName === "index.html"
+      ? scriptMatches.find((match) => match[1].length > 20000)
+      : scriptMatches.find((match) => match[1].trim().length > 0);
+    if (!mainScript) throw new Error(`Missing inline script block: ${file}`);
+    const prefix = pageName === "index.html" ? "app" : path.basename(pageName, ".html");
+    const assets = await writeAssets(assetsDir, prefix, styleMatch[1], mainScript[1]);
+    if (pageName === "index.html") {
+      if (!styleMatch[1].includes("/img/opt/_shared/background-blur.webp")) {
+        throw new Error("CSS background image URL must stay root-absolute");
+      }
+      indexAssets = assets;
+    }
+    let replacement = `<link rel="stylesheet" href="assets/${assets.cssName}">`;
+    if (pageName === "index.html") {
+      replacement += `\n  <link rel="preload" as="script" href="assets/${assets.jsName}">`;
+    }
+    html = html.replace(/<style>[\s\S]*?<\/style>/, replacement);
+    html = html.replace(mainScript[0], `<script src="assets/${assets.jsName}"></script>`);
+    fs.writeFileSync(file, html);
+  }
+  if (!indexAssets) throw new Error("index.html was not found");
+
+  const generatedPages = findIndexFiles(ROOT).filter((file) => file !== path.join(ROOT, "index.html"));
+  for (const file of generatedPages) {
+    let html = fs.readFileSync(file, "utf8");
+    if (!/<style>[\s\S]*?<\/style>/.test(html)) throw new Error(`Missing inline style block: ${file}`);
+    html = html.replace(
+      /<style>[\s\S]*?<\/style>/,
+      `<link rel="stylesheet" href="assets/${indexAssets.cssName}">\n  <link rel="preload" as="script" href="assets/${indexAssets.jsName}">`
+    );
     let replacedScript = false;
     html = html.replace(/<script>([\s\S]*?)<\/script>/g, (match, content) => {
       if (replacedScript || content.length <= 20000) return match;
       replacedScript = true;
-      return `<script src="assets/${jsName}"></script>`;
+      return `<script src="assets/${indexAssets.jsName}"></script>`;
     });
     if (!replacedScript) throw new Error(`Missing main inline script block: ${file}`);
     fs.writeFileSync(file, html);
   }
-
-  console.log(`assets/${cssName}: ${(cssSource.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB`);
-  console.log(`assets/${jsName}: ${(jsSource.length / 1024).toFixed(1)} KB -> ${(jsMin.length / 1024).toFixed(1)} KB`);
-  console.log(`Transformed ${pages.length} HTML pages under ${ROOT}`);
+  console.log(`Transformed ${ROOT_PAGES.length} root pages and ${generatedPages.length} generated pages under ${ROOT}`);
 }
 
 main().catch((error) => {

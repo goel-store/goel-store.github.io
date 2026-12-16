@@ -12,6 +12,7 @@ Each copy gets <base href="/"> so relative assets keep loading from the root.
 """
 
 from pathlib import Path
+import json
 import re
 from xml.sax.saxutils import escape
 
@@ -137,6 +138,63 @@ PHOTO_PATTERN = re.compile(r'photos:\s*\[\s*"([^"]+)"|photo:\s*"([^"]+)"')
 PRICE_PATTERN = re.compile(r'price:\s*"([^"]+)"')
 
 
+def og_image(image: str) -> str:
+    match = re.match(r'img/([a-z0-9_-]+)/(.+)\.(?:jpe?g|png)$', image, re.I)
+    if match:
+        return f"img/opt/og/{match.group(1)}/{match.group(2)}-1200.jpg"
+    return image
+
+
+def og_url(image: str) -> str:
+    return f"{SITE}/{og_image(image)}"
+
+
+def product_offer(price: str) -> dict | None:
+    match = re.match(r'^(\d+(?:[.,]\d+)?)\s*(.*)$', str(price or '').strip())
+    if not match:
+        return None
+    currency = match.group(2).strip()
+    if currency in ('', 'BYN', 'бр'):
+        code = 'BYN'
+    elif currency in ('₽', 'RUB', 'руб', 'руб.'):
+        code = 'RUB'
+    else:
+        return None
+    return {
+        "@type": "Offer",
+        "price": match.group(1).replace(",", "."),
+        "priceCurrency": code,
+        "itemCondition": "https://schema.org/NewCondition",
+    }
+
+
+def collection_jsonld(name: str, description: str, url: str) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": name,
+        "description": description,
+        "url": url,
+        "isPartOf": {"@type": "WebSite", "name": "GO’EL", "url": f"{SITE}/"},
+    }
+
+
+def product_jsonld(brand: dict, product: dict, url: str) -> dict:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": product["name"],
+        "image": [og_url(product["image"])],
+        "brand": {"@type": "Brand", "name": brand["name"]},
+        "url": url,
+    }
+    offer = product_offer(product.get("price", ""))
+    if offer:
+        offer["url"] = url
+        data["offers"] = offer
+    return data
+
+
 def brand_sections(source: str) -> dict[str, str]:
     start = source.index("const brands = {")
     end = source.index("\n};\n\n    Object.keys(brands)", start)
@@ -190,6 +248,9 @@ def build_page(html: str, page: dict) -> str:
         '  <title>{title} | GO’EL</title>\n'
         '  <script>window.__brandSharePage = "{flag}";</script>'
     ).format(**page)
+    if page.get("jsonld"):
+        jsonld = json.dumps(page["jsonld"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        meta += f'\n  <script type="application/ld+json">{jsonld}</script>'
     html = html.replace('<section id="home" class="view on">', '<section id="home" class="view">', 1)
     return html.replace("<head>", "<head>\n  " + meta, 1)
 
@@ -234,9 +295,10 @@ def main() -> None:
         page = {
             "title": brand["title"],
             "description": brand["description"],
-            "image": f"{SITE}/{brand['image']}",
+            "image": og_url(brand["image"]),
             "url": f"{SITE}/{slug}/",
             "flag": slug,
+            "jsonld": collection_jsonld(brand["title"], brand["description"], f"{SITE}/{slug}/"),
         }
         (target_dir / "index.html").write_text(build_page(source, page), encoding="utf-8")
         products = extract_products(source, slug)
@@ -244,12 +306,14 @@ def main() -> None:
             if not product["image"]:
                 continue
             price = f" Цена: {product['price']}." if product["price"] else ""
+            product_url = f"{SITE}/{slug}/{product['slug']}/"
             page = {
                 "title": f"{product['name']} — {brand['name']}",
                 "description": f"{product['name']} от {brand['name']}.{price} Заказать на платформе GO’EL.",
-                "image": f"{SITE}/{product['image']}",
-                "url": f"{SITE}/{slug}/{product['slug']}/",
+                "image": og_url(product["image"]),
+                "url": product_url,
                 "flag": slug,
+                "jsonld": product_jsonld(brand, product, product_url),
             }
             product_dir = target_dir / product["slug"]
             product_dir.mkdir(exist_ok=True)
@@ -257,23 +321,28 @@ def main() -> None:
         print(f"{slug}: brand page + {len(products)} product pages")
 
     for category, info in CATEGORY_PAGES.items():
+        category_url = f"{SITE}/catalog/{category}/"
         page = {
             "title": info["title"],
             "description": info["description"],
-            "image": f"{SITE}/{info['image']}",
-            "url": f"{SITE}/catalog/{category}/",
+            "image": og_url(info["image"]),
+            "url": category_url,
             "flag": "catalog",
+            "jsonld": collection_jsonld(info["title"], info["description"], category_url),
         }
         write_page(f"catalog/{category}", page, source)
 
     for route, info in SIMPLE_PAGES.items():
+        simple_url = f"{SITE}/{route}/"
         page = {
             "title": info["title"],
             "description": info["description"],
-            "image": f"{SITE}/{info['image']}",
-            "url": f"{SITE}/{route}/",
+            "image": og_url(info["image"]),
+            "url": simple_url,
             "flag": route,
         }
+        if route != "cart":
+            page["jsonld"] = collection_jsonld(info["title"], info["description"], simple_url)
         write_page(route, page, source)
 
     sitemap_urls = write_crawl_files(source)

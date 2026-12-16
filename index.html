@@ -24,6 +24,7 @@
     })();
   </script>
   <meta name="description" content="Христианские бренды одежды в одной витрине. Выберите вещь и отправьте заявку на заказ онлайн.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"GO’EL","url":"https://goel-store.github.io/","logo":"https://goel-store.github.io/img/goel-share-card.png"},{"@type":"WebSite","name":"GO’EL","url":"https://goel-store.github.io/","inLanguage":"ru"}]}</script>
   <link rel="canonical" href="https://goel-store.github.io/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="img/opt/godderob/hero/shepherd-emerald-01-1080.webp" fetchpriority="high" data-hero-preload>
@@ -3240,15 +3241,25 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       };
     }
 
+    const productPhotoWidths = [900, 1300, 1500];
+    const productPhotoSizes = "(max-width: 720px) calc(100vw - 32px), min(640px, 72vh)";
+    const lightboxPhotoSizes = "(max-width: 960px) 100vw, 920px";
+
     function productPhotoSet(photo) {
       const info = optimizedPhotoInfo(photo);
-      if (!info) return { src: photo || "", srcset: "", sizes: "" };
-      return { src: `img/opt/${info.brand}/product/${info.name}-1500.webp`, srcset: "", sizes: "" };
+      if (!info) return { src: photo || "", srcset: "", sizes: "", lightboxSizes: "" };
+      const urls = productPhotoWidths.map((width) => `img/opt/${info.brand}/product/${info.name}-${width}.webp`);
+      return {
+        src: urls[urls.length - 1],
+        srcset: urls.map((url, index) => `${url} ${productPhotoWidths[index]}w`).join(", "),
+        sizes: productPhotoSizes,
+        lightboxSizes: lightboxPhotoSizes
+      };
     }
 
-    function setResponsivePhoto(img, photoSet) {
+    function setResponsivePhoto(img, photoSet, sizes = photoSet.sizes) {
       if (photoSet.srcset) {
-        img.sizes = photoSet.sizes;
+        img.sizes = sizes;
         img.srcset = photoSet.srcset;
       } else {
         img.removeAttribute("srcset");
@@ -3285,7 +3296,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     function applyPhotoSrc(photoEl, photoSet, alsoLightbox) {
       photoEl.hidden = false;
       setResponsivePhoto(photoEl, photoSet);
-      if (alsoLightbox && !lightbox.hidden) setResponsivePhoto(lightboxPhoto, photoSet);
+      if (alsoLightbox && !lightbox.hidden) setResponsivePhoto(lightboxPhoto, photoSet, photoSet.lightboxSizes);
     }
 
     function showProductPhoto(index, opts = {}) {
@@ -3352,6 +3363,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         transition.preload = preload;
         preload.onload = showPhoto;
         preload.onerror = showPhoto;
+        if (photoSet.srcset) {
+          preload.sizes = photoSet.sizes;
+          preload.srcset = photoSet.srcset;
+        }
         preload.src = photoSet.src;
         if (preload.complete) showPhoto();
       } else {
