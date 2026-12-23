@@ -238,7 +238,7 @@
     <div style="display:flex;align-items:center;gap:22px">
       <a class="back-link" href="./"><span aria-hidden="true">←</span><span data-i18n="back">На главную</span></a>
       <select class="language-select" id="language-select" aria-label="Язык">
-        <option value="ru">RUS</option><option value="be">BEL</option><option value="uk">UKR</option><option value="en">ENG</option>
+        <option value="ru">RUS</option><option value="be">BEL</option><option value="uk">UKR</option><option value="en">ENG</option><option value="pl">POL</option>
       </select>
     </div>
   </header>
@@ -711,6 +711,69 @@
     Object.assign(translations.be, { privacyLink: "Палітыка апрацоўкі даных", deliveryPayment: "Аплата і дастаўка", trackOrder: "Адсачыць замову", footerNavigation: "Інфармацыя", socialNetworks: "Сацыяльныя сеткі", language: "Мова", pageDescription: "Праверце актуальны этап апрацоўкі замовы GO’EL паводле кода адсочвання." });
     Object.assign(translations.uk, { privacyLink: "Політика обробки даних", deliveryPayment: "Оплата й доставка", trackOrder: "Відстежити замовлення", footerNavigation: "Інформація", socialNetworks: "Соціальні мережі", language: "Мова", pageDescription: "Перевірте поточний етап обробки замовлення GO’EL за кодом відстеження." });
     Object.assign(translations.en, { privacyLink: "Privacy notice", deliveryPayment: "Payment & delivery", trackOrder: "Track your order", footerNavigation: "Information", socialNetworks: "Social networks", language: "Language", pageDescription: "Check the current processing stage of your GO’EL order using its tracking code." });
+    Object.assign(translations, {
+      pl: {
+        "back": "Strona główna",
+        "eyebrow": "",
+        "title": "Status zamówienia",
+        "intro": "Wpisz kod i wybierz „Sprawdź”.",
+        "codeLabel": "Kod śledzenia",
+        "check": "Sprawdź",
+        "hint": "Znajdziesz go w wiadomości z potwierdzeniem.",
+        "yourOrder": "Szczegóły",
+        "mapIntro": "Dane produktu pojawią się po weryfikacji.",
+        "journeyTitle": "Bieżący etap",
+        "stageReceived": "Zapytanie otrzymane",
+        "stageReceivedHint": "Zapytanie zarejestrowane",
+        "stageConfirmed": "Potwierdzone",
+        "stageConfirmedHint": "Otrzymano potwierdzenie",
+        "stagePreparing": "W przygotowaniu",
+        "stagePreparingHint": "Przygotowanie do wysyłki",
+        "stageShipped": "Przekazane do dostawy",
+        "stageShippedHint": "Przyjęte przez firmę dostawczą",
+        "stageDelivered": "Dostarczone",
+        "stageDeliveredHint": "Dostawa zakończona",
+        "mapStart": "PRZYJĘTE",
+        "mapEnd": "DOSTAWA",
+        "help": "W razie pytań skontaktuj się z obsługą klienta.",
+        "contact": "Skontaktuj się z GO’EL ↗",
+        "footer": "serwis",
+        "footerLine": "Dane aktualizują się po zmianie etapu.",
+        "writeCode": "Wpisz kod śledzenia.",
+        "notFound": "Nie znaleziono informacji dla tego kodu. Sprawdź go i spróbuj ponownie.",
+        "serverError": "Nie udało się pobrać informacji. Spróbuj ponownie później.",
+        "loading": "Sprawdzanie statusu…",
+        "statusReceived": "Zapytanie otrzymane",
+        "statusConfirmed": "Potwierdzone",
+        "statusPreparing": "W przygotowaniu",
+        "statusShipped": "Przekazane do dostawy",
+        "statusDelivered": "Dostarczone",
+        "statusCancelled": "Anulowane",
+        "descReceived": "Zapytanie zostało zarejestrowane. Oczekuje na potwierdzenie.",
+        "descConfirmed": "Otrzymano potwierdzenie. Rozpoczyna się pakowanie.",
+        "descPreparing": "Pakowanie trwa. Status zaktualizuje się po przekazaniu do dostawy.",
+        "descShipped": "Przyjęte przez firmę dostawczą.",
+        "descDelivered": "Dostawa zakończona. Dziękujemy za zakup.",
+        "descCancelled": "Zapytanie zostało anulowane. W razie pytań skontaktuj się z obsługą klienta.",
+        "updated": "Zaktualizowano",
+        "quantity": "Ilość",
+        "unknownItem": "Dane produktu",
+        "mapLabel": "Wskaźnik etapów",
+        "previewTitle": "Etapy realizacji",
+        "previewIntro": "Wpisz kod, aby zobaczyć bieżący status.",
+        "previewStatus": "Oczekiwanie na kod",
+        "previewStatusDescription": "Bieżący etap pojawi się po weryfikacji.",
+        "pageTitle": "Status zamówienia",
+        "orderDetailsTitle": "Szczegóły",
+        "privacyLink": "Polityka prywatności",
+        "deliveryPayment": "Płatność i dostawa",
+        "trackOrder": "Śledź zamówienie",
+        "footerNavigation": "Informacje",
+        "socialNetworks": "Media społecznościowe",
+        "language": "Język",
+        "pageDescription": "Sprawdź bieżący etap realizacji zamówienia GO’EL za pomocą kodu śledzenia.",
+      }
+    });
     let language = "ru";
     try {
       const saved = localStorage.getItem("goel-language");

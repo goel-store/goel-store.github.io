@@ -69,7 +69,7 @@
     <div class="header-actions">
       <a class="back-link" href="./"><span aria-hidden="true">←</span><span data-i18n="back">На главную</span></a>
       <select class="language" id="language-select" aria-label="Язык">
-        <option value="ru">RUS</option><option value="be">BEL</option><option value="uk">UKR</option><option value="en">ENG</option>
+        <option value="ru">RUS</option><option value="be">BEL</option><option value="uk">UKR</option><option value="en">ENG</option><option value="pl">POL</option>
       </select>
     </div>
   </header>
@@ -156,6 +156,35 @@
       footerNavigation: "Information",
       socialNetworks: "Social networks",
       languageLabel: "Language"
+    });
+    Object.assign(translations, {
+      pl: {
+        "pageTitle": "Polityka prywatności — GO’EL",
+        "description": "Jakie dane GO’EL przetwarza przy wysyłaniu zapytania o zamówienie i jak skontaktować się w ich sprawie.",
+        "back": "Strona główna",
+        "title": "Polityka prywatności",
+        "intro": "Wyjaśniamy tu, jakie dane GO’EL otrzymuje przy wysyłaniu zapytania o zamówienie i jak są one wykorzystywane.",
+        "dataTitle": "Jakie dane podajesz",
+        "dataBody": "Formularz pyta o imię, numer telefonu i adres punktu odbioru lub adres dostawy pod drzwi; komentarz można pominąć. Wraz z zapytaniem przekazywane są wybrane produkty, kolor, rozmiar, ilość, cena i adres strony zamówienia. Przed wysłaniem strona korzysta z zabezpieczenia Cloudflare Turnstile przed botami.",
+        "purposeTitle": "Do czego są potrzebne",
+        "purposeBody": "GO’EL wykorzystuje te dane, aby otrzymać zapytanie, skontaktować się z Tobą, potwierdzić szczegóły i zorganizować realizację zamówienia. Wysłanie zapytania nie jest płatnością: strona nie prosi o dane bankowe ani nie przyjmuje płatności.",
+        "sharingTitle": "Kto otrzymuje dane",
+        "sharingBody": "Zapytanie przechodzi przez Cloudflare Worker i trafia do skonfigurowanego prywatnego czatu GO’EL na Telegramie. Dane potrzebne do potwierdzenia i realizacji zamówienia mogą zostać przekazane wybranej marce lub sprzedawcy oraz firmie dostawczej. Telegram i Cloudflare przetwarzają dane zgodnie z własnymi zasadami prywatności.",
+        "storageTitle": "Przechowywanie i okres retencji",
+        "storageBody": "Imię, telefon, adres i komentarz nie są zapisywane w bazie śledzenia zamówień GO’EL: trafiają do administratora zapytania na Telegramie. Do sprawdzania statusu Cloudflare KV przechowuje kod zamówienia, skład zamówienia i etap realizacji bez danych kontaktowych; wpis jest automatycznie usuwany po 180 dniach od ostatniej aktualizacji. Dane zapytania na Telegramie są wykorzystywane tak długo, jak są potrzebne do jego obsługi i wsparcia.",
+        "rightsTitle": "Twoje wnioski",
+        "rightsBody": "Aby poprosić o dostęp do danych zamówienia, ich sprostowanie lub usunięcie, napisz do GO’EL na Telegramie. Podaj kod zamówienia, jeśli go masz. Dane kontaktowe nie są pokazywane na stronie śledzenia zamówienia.",
+        "contactTitle": "Kontakt z GO’EL",
+        "contactLink": "Napisz do nas na Telegramie",
+        "browserTitle": "Ustawienia przeglądarki",
+        "browserBody": "Strona zapisuje w pamięci lokalnej przeglądarki wybrany język, walutę i zawartość koszyka. Na czas wysyłania zapytania w sessionStorage może być przechowywany tymczasowy klucz wysyłki. Dane kontaktowe z formularza nie są przechowywane w przeglądarce. Strona śledzenia wysyła wpisany kod na serwer GO’EL, aby pokazać status zamówienia.",
+        "privacyLink": "Polityka prywatności",
+        "deliveryPayment": "Płatność i dostawa",
+        "trackOrder": "Śledź zamówienie",
+        "footerNavigation": "Informacje",
+        "socialNetworks": "Media społecznościowe",
+        "languageLabel": "Język",
+      }
     });
     const languageSelect = document.getElementById("language-select");
     let language = "ru";
