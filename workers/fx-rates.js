@@ -1,7 +1,7 @@
 export const fxStorageKey = "fx:rates";
 export const fxMaxAgeMs = 6 * 60 * 60 * 1000;
 const fxRetentionSeconds = 7 * 24 * 60 * 60;
-const requiredCurrencies = ["USD", "EUR", "BYN", "RUB", "UAH"];
+const requiredCurrencies = ["USD", "EUR", "BYN", "RUB", "UAH", "PLN"];
 const nbrbUrl = "https://api.nbrb.by/exrates/rates?periodicity=0";
 const erApiUrl = "https://open.er-api.com/v6/latest/USD";
 

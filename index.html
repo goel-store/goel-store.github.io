@@ -1545,6 +1545,7 @@
             <button type="button" role="radio" data-currency="UAH" aria-checked="false" aria-label="UAH"><span aria-hidden="true">🇺🇦</span><span class="currency-code">UAH</span></button>
             <button type="button" role="radio" data-currency="EUR" aria-checked="false" aria-label="EUR"><span aria-hidden="true">🇪🇺</span><span class="currency-code">EUR</span></button>
             <button type="button" role="radio" data-currency="USD" aria-checked="false" aria-label="USD"><span aria-hidden="true">🇺🇸</span><span class="currency-code">USD</span></button>
+            <button type="button" role="radio" data-currency="PLN" aria-checked="false" aria-label="PLN"><span aria-hidden="true">🇵🇱</span><span class="currency-code">PLN</span></button>
           </div>
         </div>
       </div>
@@ -2278,8 +2279,8 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     const FX_API_URL = "https://goel-order-api.o-el.workers.dev/fx";
     const FX_STORAGE_KEY = "goel-fx-rates";
     const FX_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-    const CURRENCY_RATES = { USD: 1, EUR: 1.0764, BYN: 0.3291, RUB: 0.01206, UAH: 0.02202 };
-    const CURRENCY_LABELS = { BYN: "BYN", RUB: "RUB", UAH: "UAH", EUR: "EUR", USD: "USD" };
+    const CURRENCY_RATES = { USD: 1, EUR: 1.0764, BYN: 0.3291, RUB: 0.01206, UAH: 0.02202, PLN: 0.276 };
+    const CURRENCY_LABELS = { BYN: "BYN", RUB: "RUB", UAH: "UAH", EUR: "EUR", USD: "USD", PLN: "PLN" };
     const CURRENCY_CODES = Object.keys(CURRENCY_RATES);
     let currentCurrency = "BYN";
     let fxRatesLoaded = false;
@@ -2296,6 +2297,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       if (token === "uah" || token === "грн" || token === "грн." || token === "₴" || token.includes("грн")) return "UAH";
       if (token === "eur" || token === "€" || token === "euro") return "EUR";
       if (token === "usd" || token === "$" || token === "us$") return "USD";
+      if (token === "pln" || token === "zł" || token === "zl" || token === "zł." || token === "zloty" || token === "złoty" || token.includes("zł")) return "PLN";
       return "";
     }
 
