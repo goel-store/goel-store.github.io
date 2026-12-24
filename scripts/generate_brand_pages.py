@@ -116,6 +116,11 @@ SIMPLE_PAGES = {
         "description": "Христианская одежда российских брендов Jesus Saves, AMENSHOP и 4:13. Заказать на платформе GO’EL.",
         "image": "img/art/women-strength-black-white-03.jpg",
     },
+    "poland": {
+        "title": "Польша — Godderob Polska",
+        "description": "Христианская одежда Godderob в Польше: Instagram-аккаунт @godderob.pl.",
+        "image": "img/godderob/shepherd-emerald-01.jpg",
+    },
     "cart": {
         "title": "Корзина",
         "description": "Ваша корзина на платформе GO’EL.",
@@ -270,7 +275,7 @@ def write_crawl_files(source: str) -> int:
                 paths.append(f"/{slug}/{product['slug']}/")
     paths.append("/catalog/")
     paths.extend(f"/catalog/{category}/" for category in CATEGORY_PAGES)
-    paths.extend(f"/{route}/" for route in SIMPLE_PAGES if route in {"belarus", "russia"})
+    paths.extend(f"/{route}/" for route in SIMPLE_PAGES if route in {"belarus", "russia", "poland"})
     paths.extend(["/delivery.html", "/privacy.html"])
     urls = list(dict.fromkeys(f"{SITE}{path}" for path in paths))
     (ROOT / "robots.txt").write_text(
