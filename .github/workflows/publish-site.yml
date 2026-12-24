@@ -57,7 +57,7 @@ jobs:
           node scripts/extract_assets.mjs --root .
           git add -A index.html tracking.html privacy.html delivery.html offline.html img assets .nojekyll robots.txt sitemap.xml
           git add -f sw.js
-          git add -f godderob sote art amenshop russianorthodox catalog belarus russia poland cart
+          git add -f godderob sote art amenshop russianorthodox catalog belarus russia cart
           if git diff --cached --quiet; then
             echo "No gh-pages changes"
             exit 0
