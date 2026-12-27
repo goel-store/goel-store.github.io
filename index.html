@@ -11,7 +11,7 @@
     (function () {
       var path = location.pathname.replace(/^\/+|\/+$/g, "");
       var route = (path || location.search || location.hash || "").replace(/^[?#]+/, "");
-      if (route && /^(sote|godderob|art|amenshop|russianorthodox|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
+      if (route && /^(sote|godderob|art|amenshop|russianorthodox|echo|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
         document.documentElement.classList.add("route-booting");
       } else if (!path || path === "index.html") {
         var hasCachedStock = false;
@@ -1641,6 +1641,11 @@
           <span><b>4:13</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
+        <a class="brand" href="/echo/" data-brand="echo">
+          <img class="swatch" src="img/opt/echo/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <span><b>ECHO</b></span>
+          <span class="go" data-i18n="view">Смотреть</span>
+        </a>
       </div>
     </section>
 
@@ -2936,11 +2941,58 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ]
       }
     ]
+  },
+  echo: {
+    country: "Россия",
+    title: "ECHO",
+    blurb: "",
+    note: "",
+    items: [
+      {
+        name: "Футболка ВСЕМУ СВОЕ ВРЕМЯ",
+        slug: "tee-vsemu-svoe-vremya",
+        newArrival: true,
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "42-46, 48-52", price: "120 ₽", photos: ["img/echo/tee-vsemu-vremya-black-01.jpg"], photo: "img/echo/tee-vsemu-vremya-black-01.jpg" },
+          { tone: "белый", color: "#f7f4ee", size: "42-46", price: "120 ₽", photos: ["img/echo/tee-vsemu-vremya-black-01.jpg"], photo: "img/echo/tee-vsemu-vremya-black-01.jpg" }
+        ]
+      },
+      {
+        name: "Футболка ПОЗВОЛЬ БОГУ ЗАКРЫТЬ ЭТУ ДВЕРЬ",
+        slug: "tee-pozvol-bogu-dver",
+        newArrival: true,
+        gender: "unisex",
+        variants: [
+          { tone: "чёрный", color: "#161616", size: "42-46", price: "120 ₽", photos: ["img/echo/tee-pozvol-bogu-black-01.jpg", "img/echo/tee-pozvol-bogu-white-01.jpg"], photo: "img/echo/tee-pozvol-bogu-black-01.jpg" }
+        ]
+      },
+      {
+        name: "Лонгслив ВСЕМУ СВОЕ ВРЕМЯ",
+        slug: "longsleeve-vsemu-svoe-vremya",
+        newArrival: true,
+        gender: "unisex",
+        variants: [
+          { tone: "белый", color: "#f7f4ee", size: "42-46, 48-52", price: "135 ₽", photos: ["img/echo/long-vsemu-vremya-white-01.jpg"], photo: "img/echo/long-vsemu-vremya-white-01.jpg" },
+          { tone: "чёрный", color: "#161616", size: "42-46, 48-52", price: "135 ₽", photos: ["img/echo/long-vsemu-vremya-black-01.jpg"], photo: "img/echo/long-vsemu-vremya-black-01.jpg" }
+        ]
+      },
+      {
+        name: "Лонгслив ПОЗВОЛЬ БОГУ ЗАКРЫТЬ ЭТУ ДВЕРЬ",
+        slug: "longsleeve-pozvol-bogu-dver",
+        newArrival: true,
+        gender: "unisex",
+        variants: [
+          { tone: "белый", color: "#f7f4ee", size: "42-46, 48-52", price: "135 ₽", photos: ["img/echo/long-pozvol-bogu-white-01.jpg", "img/echo/long-pozvol-bogu-white-02.jpg"], photo: "img/echo/long-pozvol-bogu-white-01.jpg" },
+          { tone: "чёрный", color: "#161616", size: "42-46, 48-52", price: "135 ₽", photos: ["img/echo/tee-pozvol-bogu-black-01.jpg"], photo: "img/echo/tee-pozvol-bogu-black-01.jpg" }
+        ]
+      }
+    ]
   }
 };
 
     Object.keys(brands).forEach((id) => {
-      if (id !== "godderob" && id !== "sote" && id !== "art" && id !== "amenshop" && id !== "russianorthodox") delete brands[id];
+      if (id !== "godderob" && id !== "sote" && id !== "art" && id !== "amenshop" && id !== "russianorthodox" && id !== "echo") delete brands[id];
     });
 
     const home = document.getElementById("home");
@@ -3416,7 +3468,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       return variant.photo ? [variant.photo] : [];
     }
 
-    const optimizedPhotoBrands = new Set(["godderob", "sote", "art", "amenshop", "russianorthodox", "goel"]);
+    const optimizedPhotoBrands = new Set(["godderob", "sote", "art", "amenshop", "russianorthodox", "echo", "goel"]);
     const cardPhotoWidths = [480, 720];
     const cardPhotoSizes = "(max-width: 720px) 240px, 260px";
 
@@ -3809,7 +3861,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         if (from !== -1 && to >= from) return sizeScale.slice(from, to + 1);
       }
       const parts = raw.split(",").map((part) => part.trim().replace(/^XXL$/i, "2XL")).filter(Boolean);
-      if (parts.length === 1 && sizeScale.includes(parts[0])) return parts;
+      if (parts.length === 1 && (sizeScale.includes(parts[0]) || /^\d+(?:[-–]\d+)?$/.test(parts[0]))) return parts;
       return parts.length > 1 ? parts : [];
     }
 

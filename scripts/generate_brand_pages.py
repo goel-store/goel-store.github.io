@@ -50,6 +50,12 @@ BRANDS = {
         "description": "4:13 — российский бренд христианской одежды: футболки, худи, лонгсливы и куртки с христианскими принтами. Заказать на платформе GO’EL.",
         "image": "img/russianorthodox/tee-lavra-01.jpg",
     },
+    "echo": {
+        "name": "ECHO",
+        "title": "ECHO — христианская одежда",
+        "description": "ECHO — российский бренд христианской одежды: футболки и лонгсливы с христианскими принтами. Заказать на платформе GO’EL.",
+        "image": "img/echo/tee-vsemu-vremya-black-01.jpg",
+    },
 }
 
 CATEGORY_PAGES = {
@@ -103,7 +109,7 @@ CATEGORY_PAGES = {
 SIMPLE_PAGES = {
     "catalog": {
         "title": "Каталог христианской одежды",
-        "description": "Все товары христианских брендов Godderob, Sote_m, Jesus Saves, AMENSHOP и 4:13 в одном каталоге. Заказать на платформе GO’EL.",
+        "description": "Все товары христианских брендов Godderob, Sote_m, Jesus Saves, AMENSHOP, 4:13 и ECHO в одном каталоге. Заказать на платформе GO’EL.",
         "image": "img/goel-share-card.png",
     },
     "belarus": {
@@ -113,7 +119,7 @@ SIMPLE_PAGES = {
     },
     "russia": {
         "title": "Россия — христианская одежда",
-        "description": "Христианская одежда российских брендов Jesus Saves, AMENSHOP и 4:13. Заказать на платформе GO’EL.",
+        "description": "Христианская одежда российских брендов Jesus Saves, AMENSHOP, 4:13 и ECHO. Заказать на платформе GO’EL.",
         "image": "img/art/women-strength-black-white-03.jpg",
     },
     "cart": {
