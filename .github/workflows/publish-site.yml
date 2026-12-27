@@ -43,6 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin gh-pages
           git checkout -B gh-pages origin/gh-pages
+          git rm -r -q --ignore-unmatch img
           git checkout main -- index.html tracking.html privacy.html delivery.html offline.html img .nojekyll
           mkdir -p scripts
           git show main:scripts/generate_brand_pages.py > scripts/generate_brand_pages.py
