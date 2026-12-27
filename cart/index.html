@@ -26,7 +26,7 @@
     (function () {
       var path = location.pathname.replace(/^\/+|\/+$/g, "");
       var route = (path || location.search || location.hash || "").replace(/^[?#]+/, "");
-      if (route && /^(sote|godderob|art|amenshop|russianorthodox|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
+      if (route && /^(sote|godderob|art|amenshop|russianorthodox|echo|catalog|cart|belarus|russia)([\/?#&]|$)/.test(route)) {
         document.documentElement.classList.add("route-booting");
       } else if (!path || path === "index.html") {
         var hasCachedStock = false;
@@ -42,7 +42,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://goel-order-api.o-el.workers.dev" crossorigin>
   <link rel="stylesheet" href="assets/app.435a857c2a.css">
-  <link rel="preload" as="script" href="assets/app.d7bca197bb.js">
+  <link rel="preload" as="script" href="assets/app.eda7573c9f.js">
 </head>
 <body>
   <div class="wrap">
@@ -176,6 +176,11 @@
         <a class="brand" href="/russianorthodox/" data-brand="russianorthodox">
           <img class="swatch" src="img/opt/russianorthodox/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <span><b>4:13</b></span>
+          <span class="go" data-i18n="view">Смотреть</span>
+        </a>
+        <a class="brand" href="/echo/" data-brand="echo">
+          <img class="swatch" src="img/opt/echo/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <span><b>ECHO</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
       </div>
@@ -354,6 +359,6 @@
     <div class="lightbox-count" id="lightbox-count" hidden></div>
   </div>
   <div class="cut-info-pop" id="cut-info-pop" hidden role="dialog" aria-modal="false"></div>
-  <script src="assets/app.d7bca197bb.js"></script>
+  <script src="assets/app.eda7573c9f.js"></script>
 </body>
 </html>
