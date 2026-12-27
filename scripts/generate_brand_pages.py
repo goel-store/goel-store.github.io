@@ -54,7 +54,7 @@ BRANDS = {
         "name": "ECHO",
         "title": "ECHO — христианская одежда",
         "description": "ECHO — российский бренд христианской одежды: футболки и лонгсливы с христианскими принтами. Заказать на платформе GO’EL.",
-        "image": "img/echo/tee-vsemu-vremya-black-01.jpg",
+        "image": "img/goel-share-card.png",
     },
 }
 
@@ -272,8 +272,7 @@ def write_crawl_files(source: str) -> int:
     for slug in BRANDS:
         paths.append(f"/{slug}/")
         for product in extract_products(source, slug):
-            if product["image"]:
-                paths.append(f"/{slug}/{product['slug']}/")
+            paths.append(f"/{slug}/{product['slug']}/")
     paths.append("/catalog/")
     paths.extend(f"/catalog/{category}/" for category in CATEGORY_PAGES)
     paths.extend(f"/{route}/" for route in SIMPLE_PAGES if route in {"belarus", "russia"})
@@ -309,17 +308,16 @@ def main() -> None:
         (target_dir / "index.html").write_text(build_page(source, page), encoding="utf-8")
         products = extract_products(source, slug)
         for product in products:
-            if not product["image"]:
-                continue
             price = f" Цена: {product['price']}." if product["price"] else ""
             product_url = f"{SITE}/{slug}/{product['slug']}/"
+            product_image = product["image"] or brand["image"]
             page = {
                 "title": f"{product['name']} — {brand['name']}",
                 "description": f"{product['name']} от {brand['name']}.{price} Заказать на платформе GO’EL.",
-                "image": og_url(product["image"]),
+                "image": og_url(product_image),
                 "url": product_url,
                 "flag": slug,
-                "jsonld": product_jsonld(brand, product, product_url),
+                "jsonld": product_jsonld(brand, {**product, "image": product_image}, product_url),
             }
             product_dir = target_dir / product["slug"]
             product_dir.mkdir(exist_ok=True)
