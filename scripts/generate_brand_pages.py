@@ -217,12 +217,16 @@ def brand_sections(source: str) -> dict[str, str]:
 
 def extract_products(source: str, slug: str) -> list[dict]:
     section = brand_sections(source).get(slug, "")
+    matches = list(ITEM_PATTERN.finditer(section))
     products = []
-    for match in ITEM_PATTERN.finditer(section):
+    for index, match in enumerate(matches):
         name, item_slug = match.group(1), match.group(2)
-        tail = section[match.end():match.end() + 4000]
-        photo = PHOTO_PATTERN.search(tail)
-        price = PRICE_PATTERN.search(tail)
+        next_start = matches[index + 1].start() if index + 1 < len(matches) else len(section)
+        block = section[match.start():next_start]
+        if re.search(r'\bhidden:\s*true\b', block):
+            continue
+        photo = PHOTO_PATTERN.search(block)
+        price = PRICE_PATTERN.search(block)
         image = (photo.group(1) or photo.group(2)) if photo else ""
         products.append({
             "slug": item_slug,

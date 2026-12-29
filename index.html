@@ -2961,6 +2961,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Футболка ПОЗВОЛЬ БОГУ ЗАКРЫТЬ ЭТУ ДВЕРЬ",
         slug: "tee-pozvol-bogu-dver",
+        hidden: true,
         newArrival: true,
         gender: "unisex",
         variants: [
@@ -2970,6 +2971,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Лонгслив ВСЕМУ СВОЕ ВРЕМЯ",
         slug: "longsleeve-vsemu-svoe-vremya",
+        hidden: true,
         newArrival: true,
         gender: "unisex",
         variants: [
@@ -2980,6 +2982,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Лонгслив ПОЗВОЛЬ БОГУ ЗАКРЫТЬ ЭТУ ДВЕРЬ",
         slug: "longsleeve-pozvol-bogu-dver",
+        hidden: true,
         newArrival: true,
         gender: "unisex",
         variants: [
@@ -2993,6 +2996,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
 
     Object.keys(brands).forEach((id) => {
       if (id !== "godderob" && id !== "sote" && id !== "art" && id !== "amenshop" && id !== "russianorthodox" && id !== "echo") delete brands[id];
+    });
+
+    Object.values(brands).forEach((brand) => {
+      brand.items = brand.items.filter((item) => !item.hidden);
     });
 
     const home = document.getElementById("home");
