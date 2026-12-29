@@ -223,10 +223,16 @@ def extract_products(source: str, slug: str) -> list[dict]:
         name, item_slug = match.group(1), match.group(2)
         next_start = matches[index + 1].start() if index + 1 < len(matches) else len(section)
         block = section[match.start():next_start]
-        if re.search(r'\bhidden:\s*true\b', block):
+        header = block.split("variants:", 1)[0]
+        if re.search(r'\bhidden:\s*true\b', header):
             continue
-        photo = PHOTO_PATTERN.search(block)
-        price = PRICE_PATTERN.search(block)
+        visible_variants = [
+            line for line in block.splitlines()
+            if re.match(r'\s*\{\s*tone:', line) and not re.search(r'\bhidden:\s*true\b', line)
+        ]
+        details = "\n".join(visible_variants) or block
+        photo = PHOTO_PATTERN.search(details)
+        price = PRICE_PATTERN.search(details)
         image = (photo.group(1) or photo.group(2)) if photo else ""
         products.append({
             "slug": item_slug,

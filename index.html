@@ -2971,12 +2971,11 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Лонгслив ВСЕМУ СВОЕ ВРЕМЯ",
         slug: "longsleeve-vsemu-svoe-vremya",
-        hidden: true,
         newArrival: true,
         gender: "unisex",
         variants: [
-          { tone: "белый", color: "#f7f4ee", size: "42-46, 48-52", price: "135 BYN" },
-          { tone: "чёрный", color: "#161616", size: "42-46, 48-52", price: "135 BYN" }
+          { tone: "белый", color: "#f7f4ee", size: "42-46, 48-52", price: "135 BYN", hidden: true },
+          { tone: "чёрный", color: "#161616", size: "42-46, 48-52", price: "135 BYN", photos: ["img/echo/long-vsemu-vremya-black-01.jpg"], photo: "img/echo/long-vsemu-vremya-black-01.jpg" }
         ]
       },
       {
@@ -2999,7 +2998,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     });
 
     Object.values(brands).forEach((brand) => {
-      brand.items = brand.items.filter((item) => !item.hidden);
+      brand.items.forEach((item) => {
+        item.variants = item.variants.filter((variant) => !variant.hidden);
+      });
+      brand.items = brand.items.filter((item) => !item.hidden && item.variants.length);
     });
 
     const home = document.getElementById("home");
