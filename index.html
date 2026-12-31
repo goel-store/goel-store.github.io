@@ -406,6 +406,23 @@
       user-select: none;
     }
     .home-collection[hidden] { display: none !important; }
+    .brand-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 3px 8px;
+      border: 1px solid rgba(33, 28, 25, 0.35);
+      border-radius: 999px;
+      background: #efe6da;
+      color: #211c19;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .02em;
+      vertical-align: 1px;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .brand-badge[hidden] { display: none; }
     .item-badge {
       position: absolute;
       z-index: 2;
@@ -1643,7 +1660,7 @@
         </a>
         <a class="brand" href="/echo/" data-brand="echo">
           <img class="swatch" src="img/opt/echo/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-          <span><b>ECHO</b></span>
+          <span><b>ECHO <span class="brand-badge" data-new-brand-until="2027-01-14T23:59:59+03:00" data-i18n="newArrivalBadge">Новинка</span></b></span>
           <span class="go" data-i18n="view">Смотреть</span>
         </a>
       </div>
@@ -2341,6 +2358,14 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       return converted == null ? localizedPrice(source) : formatMoney(converted, currentCurrency);
     }
 
+    function updateNewBrandBadges() {
+      const now = Date.now();
+      document.querySelectorAll("[data-new-brand-until]").forEach((badge) => {
+        const until = Date.parse(badge.dataset.newBrandUntil || "");
+        badge.hidden = Number.isFinite(until) && now >= until;
+      });
+    }
+
     function applyStaticTranslations() {
       document.documentElement.lang = currentLanguage;
       if (!window.__brandSharePage) {
@@ -2951,7 +2976,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Футболка ВСЕМУ СВОЕ ВРЕМЯ",
         slug: "tee-vsemu-svoe-vremya",
-        newArrival: true,
         gender: "unisex",
         variants: [
           { tone: "чёрный", color: "#161616", size: "42-46, 48-52", price: "120 BYN", photos: ["img/echo/tee-vsemu-vremya-black-01.jpg"], photo: "img/echo/tee-vsemu-vremya-black-01.jpg" },
@@ -2961,7 +2985,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Футболка ПОЗВОЛЬ БОГУ ЗАКРЫТЬ ЭТУ ДВЕРЬ",
         slug: "tee-pozvol-bogu-dver",
-        newArrival: true,
         gender: "unisex",
         variants: [
           { tone: "чёрный", color: "#161616", size: "42-46", price: "120 BYN", photos: ["img/echo/tee-pozvol-bogu-black-01.jpg"], photo: "img/echo/tee-pozvol-bogu-black-01.jpg" }
@@ -2970,7 +2993,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Лонгслив ВСЕМУ СВОЕ ВРЕМЯ",
         slug: "longsleeve-vsemu-svoe-vremya",
-        newArrival: true,
         gender: "unisex",
         variants: [
           { tone: "белый", color: "#f7f4ee", size: "42-46, 48-52", price: "135 BYN", hidden: true },
@@ -2980,7 +3002,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Лонгслив ПОЗВОЛЬ БОГУ ЗАКРЫТЬ ЭТУ ДВЕРЬ",
         slug: "longsleeve-pozvol-bogu-dver",
-        newArrival: true,
         gender: "unisex",
         variants: [
           { tone: "белый", color: "#f7f4ee", size: "42-46, 48-52", price: "135 BYN", photos: ["img/echo/long-pozvol-bogu-white-01.jpg", "img/echo/long-pozvol-bogu-white-02.jpg"], photo: "img/echo/long-pozvol-bogu-white-01.jpg" },
@@ -3320,6 +3341,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
 
     function variantInStock(variant) {
       return !variant.stockManaged || variant.stockAvailable;
+    }
+
+    function defaultVariant(item) {
+      return item.variants.find(variantInStock) || item.variants[0];
     }
 
     function itemInStock(item) {
@@ -4380,7 +4405,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ? item.variants.find((variant) => variantInStock(variant) && matchesPreferred(variant))
           || item.variants.find(matchesPreferred)
         : null);
-      const first = matchingVariant || item.variants.find(variantInStock) || item.variants[0];
+      const first = matchingVariant || defaultVariant(item);
       const variantIndex = item.variants.indexOf(first);
       const price = cardPrice(item, matchingVariant);
       const photos = variantPhotos(first);
@@ -4407,7 +4432,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         ? `<span class="item-stock-note">${t("unavailable")}</span>`
         : "";
       const cardParams = new URLSearchParams();
-      if (matchingVariant) cardParams.set("variant", String(variantIndex));
+      cardParams.set("variant", String(variantIndex));
       if (fromSource) cardParams.set("from", fromSource);
       const cardQuery = cardParams.toString();
       const cardHref = `/${id}/${item.slug}/${cardQuery ? `?${cardQuery}` : ""}`;
@@ -4854,11 +4879,10 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         const requestedIndex = requestedVariant !== null && /^\d+$/.test(requestedVariant)
           ? Number(requestedVariant)
           : -1;
-        const availableIndex = item.variants.findIndex(variantInStock);
-        const initialIndex = requestedIndex >= 0 && requestedIndex < item.variants.length
-          ? requestedIndex
-          : availableIndex < 0 ? 0 : availableIndex;
-        fillVariant(data, item, initialIndex);
+        const initialVariant = requestedIndex >= 0 && requestedIndex < item.variants.length
+          ? item.variants[requestedIndex]
+          : defaultVariant(item);
+        fillVariant(data, item, item.variants.indexOf(initialVariant));
         home.classList.remove("on");
         brand.classList.remove("on");
         catalog.classList.remove("on");
@@ -5594,6 +5618,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     });
 
     setLanguage(currentLanguage, false);
+    updateNewBrandBadges();
     setCurrency(currentCurrency, false);
     preserveSizeCharts();
     closeUnlistedGodderobStock();
