@@ -192,6 +192,7 @@
     #home.filtered .home-collection { display: none !important; }
     #home.filtered #home-crumbs { margin-top: 28px; }
     .brand {
+      position: relative;
       display: grid;
       grid-template-columns: 64px 1fr auto;
       gap: 14px;
@@ -407,8 +408,11 @@
     }
     .home-collection[hidden] { display: none !important; }
     .brand-badge {
+      position: absolute;
+      z-index: 2;
+      top: 6px;
+      right: 10px;
       display: inline-block;
-      margin-left: 6px;
       padding: 3px 8px;
       border: 1px solid rgba(33, 28, 25, 0.35);
       border-radius: 999px;
@@ -418,7 +422,6 @@
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: .02em;
-      vertical-align: 1px;
       white-space: nowrap;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
     }
@@ -1660,8 +1663,9 @@
         </a>
         <a class="brand" href="/echo/" data-brand="echo">
           <img class="swatch" src="img/opt/echo/avatar/avatar-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-          <span><b>ECHO <span class="brand-badge" data-new-brand-until="2027-01-14T23:59:59+03:00" data-i18n="newArrivalBadge">Новинка</span></b></span>
+          <span><b>ECHO</b></span>
           <span class="go" data-i18n="view">Смотреть</span>
+          <span class="brand-badge" data-new-brand-until="2027-01-14T23:59:59+03:00" data-i18n="newArrivalBadge">Новинка</span>
         </a>
       </div>
     </section>
