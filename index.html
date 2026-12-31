@@ -2394,7 +2394,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
     }
     const countryName = { belarus: "Беларусь", russia: "Россия" };
     const countrySlug = { "Беларусь": "belarus", "Россия": "russia" };
-    // Set newArrival: true on a catalog item to feature it in "New arrivals"; remove the flag when it is no longer new.
+    // Set newArrival: true and newArrivalUntil (ISO 8601, 14 days ahead) to feature an item in "New arrivals"; expired items are ignored automatically.
     const brands = {
   godderob: {
     country: "Беларусь",
@@ -2500,7 +2500,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Свитшот 17:20",
         slug: "sweatshirt-17-20",
-        newArrival: true,
         variants: [
           { tone: "меланж", color: "#c9c9c9", size: "XS, S, M, L, XL", price: "170 BYN", photos: ["img/godderob/sweatshirt-17-20-instagram-01.jpg", "img/godderob/sweatshirt-17-20-instagram-02.jpg"], photo: "img/godderob/sweatshirt-17-20-instagram-01.jpg" },
           { tone: "сливовый", color: "#783f56", size: "XS, S, M, L, XL", price: "170 BYN", photos: ["img/godderob/sweatshirt-17-20-instagram-plum.jpg"], photo: "img/godderob/sweatshirt-17-20-instagram-plum.jpg" }
@@ -2593,7 +2592,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Шапка JESUS LIGHT IN THE CHAOS",
         slug: "godderob-beanies",
-        newArrival: true,
         variants: [
           { tone: "бордовый", color: "#6b263b", size: "", price: "80 BYN", photos: ["img/godderob/godderob-beanie-jlc-01.jpg"], photo: "img/godderob/godderob-beanie-jlc-01.jpg" },
           { tone: "бежевый", color: "#c4a882", size: "", price: "80 BYN", photos: ["img/godderob/godderob-beanie-jlc-01.jpg"], photo: "img/godderob/godderob-beanie-jlc-01.jpg" },
@@ -2722,7 +2720,6 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       {
         name: "Лонгслив God's Word",
         slug: "gods-word",
-        newArrival: true,
         variants: [
           { tone: "белый", color: "#f4efe4", size: "XS, S, M, L, XL, 2XL, 3XL", price: "110 BYN", photos: ["img/sote/gods-word-01.jpg", "img/sote/gods-word-02.jpg"], photo: "img/sote/gods-word-01.jpg" }
         ],
@@ -3351,6 +3348,12 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       return item.variants.find(variantInStock) || item.variants[0];
     }
 
+    function isNewArrival(item) {
+      if (!item || item.newArrival !== true) return false;
+      const until = Date.parse(item.newArrivalUntil || "");
+      return Number.isFinite(until) && Date.now() < until;
+    }
+
     function itemInStock(item) {
       return item.variants.some(variantInStock);
     }
@@ -3853,7 +3856,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
         const availabilityDelta = Number(itemAvailableForColors(right, colors))
           - Number(itemAvailableForColors(left, colors));
         if (availabilityDelta) return availabilityDelta;
-        const newDelta = Number(right.newArrival === true) - Number(left.newArrival === true);
+        const newDelta = Number(isNewArrival(right)) - Number(isNewArrival(left));
         if (newDelta) return newDelta;
         const orderDelta = (sourceIndex.get(right) ?? 0) - (sourceIndex.get(left) ?? 0);
         if (orderDelta) return orderDelta;
@@ -4361,7 +4364,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       // Distinct photos → one card per color; shared photo (beanies) → one card for the product.
       const productOrder = new Map(products.map(({ item }, index) => [item, index]));
       const arrivals = products.flatMap(({ id, item }) => {
-        if (item.newArrival !== true || !itemInStock(item)) return [];
+        if (!isNewArrival(item) || !itemInStock(item)) return [];
         if (item.variants.some((variant) => everRestockedKeys.has(stockKey(item, variant)))) return [];
         const availableVariants = item.variants.filter(variantInStock);
         const photos = availableVariants.map((variant) => (variant.photos && variant.photos[0]) || variant.photo || "");
@@ -4424,7 +4427,7 @@ Object.assign(translations.en, { confirmTitle: "Review your request", confirmHin
       const photoTag = photoSet
         ? `<img src="${photoSet.src}"${photoSet.srcset ? ` srcset="${photoSet.srcset}" sizes="${photoSet.sizes}"` : ""} alt="${localizedItemName(item.name)}" loading="lazy" decoding="async">`
         : "";
-      const activeBadge = badgeKey || (item.newArrival ? "newArrivalBadge" : "");
+      const activeBadge = badgeKey || (isNewArrival(item) ? "newArrivalBadge" : "");
       const badge = activeBadge ? `<span class="item-badge">${t(activeBadge)}</span>` : "";
       const colorLabel = featuredVariant && featuredVariant.tone
         ? `<span class="item-color-label"><i style="--variant-color:${featuredVariant.color}" aria-hidden="true"></i>${localizedTone(featuredVariant.tone)}</span>`
