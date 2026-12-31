@@ -53,7 +53,7 @@ BRANDS = {
     "echo": {
         "name": "ECHO",
         "title": "ECHO — христианская одежда",
-        "description": "ECHO — российский бренд христианской одежды: футболки и лонгсливы с христианскими принтами. Заказать на платформе GO’EL.",
+        "description": "ECHO — белорусский бренд христианской одежды: футболки и лонгсливы с христианскими принтами. Заказать на платформе GO’EL.",
         "image": "img/goel-share-card.png",
     },
 }
@@ -114,12 +114,12 @@ SIMPLE_PAGES = {
     },
     "belarus": {
         "title": "Беларусь — христианская одежда",
-        "description": "Христианская одежда белорусских брендов Godderob и Sote_m. Заказать на платформе GO’EL.",
+        "description": "Христианская одежда белорусских брендов Godderob, Sote_m и ECHO. Заказать на платформе GO’EL.",
         "image": "img/sote/jesus-01.jpg",
     },
     "russia": {
         "title": "Россия — христианская одежда",
-        "description": "Христианская одежда российских брендов Jesus Saves, AMENSHOP, 4:13 и ECHO. Заказать на платформе GO’EL.",
+        "description": "Христианская одежда российских брендов Jesus Saves, AMENSHOP и 4:13. Заказать на платформе GO’EL.",
         "image": "img/art/women-strength-black-white-03.jpg",
     },
     "cart": {
