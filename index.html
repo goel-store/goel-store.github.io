@@ -1350,9 +1350,9 @@
       border-radius: 15px;
       background: var(--paper);
       box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
-      transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+      transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
     }
-    .item:hover { border-color: rgba(231, 164, 124, .5); background: #403229; box-shadow: 0 12px 28px rgba(0, 0, 0, .24); }
+    .item:hover { transform: scale(1.02); border-color: rgba(231, 164, 124, .5); background: #403229; box-shadow: 0 12px 28px rgba(0, 0, 0, .24); }
     .cloth { aspect-ratio: .82 / 1; outline: 0; background: #473a32; }
     .cloth.has-photo, .product-cloth.has-photo { background-color: #d2c3b4; }
     .cloth > img, .product-cloth > img { mix-blend-mode: multiply; filter: contrast(1.02) saturate(1.03) brightness(1.04); }
