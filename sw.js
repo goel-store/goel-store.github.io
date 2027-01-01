@@ -1,5 +1,5 @@
-const VERSION = "f4187b7ceb";
-const PRECACHE_URLS = ["/assets/app.236f19fc1c.js","/assets/app.5f2079478f.css","/assets/delivery.28129d56ac.css","/assets/delivery.6d4e4c532a.js","/assets/privacy.28129d56ac.css","/assets/privacy.8e983a781f.js","/assets/tracking.6c403459f6.js","/assets/tracking.a8247a5586.css","/img/favicon.svg","/img/opt/_shared/background-blur.webp","/offline.html"];
+const VERSION = "15ec4232c4";
+const PRECACHE_URLS = ["/assets/app.236f19fc1c.js","/assets/app.ac83999fbd.css","/assets/delivery.28129d56ac.css","/assets/delivery.6d4e4c532a.js","/assets/privacy.28129d56ac.css","/assets/privacy.8e983a781f.js","/assets/tracking.6c403459f6.js","/assets/tracking.a8247a5586.css","/img/favicon.svg","/img/opt/_shared/background-blur.webp","/offline.html"];
 const SHELL_PREFIX = "goel-shell-";
 const SHELL_CACHE = SHELL_PREFIX + VERSION;
 const HTML_CACHE = "goel-html";
